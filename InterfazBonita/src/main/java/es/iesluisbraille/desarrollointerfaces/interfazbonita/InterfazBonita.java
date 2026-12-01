@@ -5,6 +5,15 @@
 package es.iesluisbraille.desarrollointerfaces.interfazbonita;
 
 import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.Image;
+import java.io.IOException;
+import java.io.InputStream;
+import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 
 /**
  *
@@ -14,8 +23,13 @@ public class InterfazBonita extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InterfazBonita.class.getName());
 
+    private final Color CUSTOM_MAGENTA = new Color(255, 51, 102);
+
     private int mouseX;
     private int mouseY;
+
+    private String placeholderUsuario = "Ingrese su nombre de usuario";
+    private String placeholderPassword = "123456";
 
     /**
      * Creates new form InterfazBonita
@@ -34,33 +48,23 @@ public class InterfazBonita extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        jPanel1 = new javax.swing.JPanel();
         topBarPanel = new javax.swing.JPanel();
-        closeButton = new javax.swing.JPanel();
         closeButtonLabel = new javax.swing.JLabel();
         mainPanel = new javax.swing.JPanel();
-        registroPanel = new javax.swing.JPanel();
-        imagenPanel = new javax.swing.JPanel() {
-            java.nio.file.Path ruta = java.nio.file.Path.of("images");
-            java.awt.Image img = new javax.swing.ImageIcon(getClass().getResource(ruta.resolve("imagen_lateral_original.png").toString())).getImage();
-
-            @Override
-            protected void paintComponent(java.awt.Graphics g) {
-                super.paintComponent(g);
-                g.drawImage(img, 0, 0, getWidth(), getHeight(), this);
-            }
-        };
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
+        contenidoPanel = new javax.swing.JPanel();
+        logoPanel = new javax.swing.JPanel();
+        logoImagen = new javax.swing.JLabel();
+        formularioPanel = new javax.swing.JPanel();
+        tituloFormularioLabel = new javax.swing.JLabel();
+        nombreLabel = new javax.swing.JLabel();
+        usuarioTextField = new javax.swing.JTextField();
+        passwordLabel = new javax.swing.JLabel();
+        passwordField = new javax.swing.JPasswordField();
+        iniciarSesionPanel = new javax.swing.JPanel();
+        iniciarSesionBoton = new javax.swing.JButton();
+        tituloPanel = new javax.swing.JPanel();
+        tituloLabel = new javax.swing.JLabel();
+        imagenLateral = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
@@ -80,86 +84,211 @@ public class InterfazBonita extends javax.swing.JFrame {
         });
         topBarPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
 
-        closeButton.setBackground(new java.awt.Color(0, 0, 0));
-        closeButton.setToolTipText("Close");
-        closeButton.setPreferredSize(new java.awt.Dimension(40, 40));
-        closeButton.addMouseListener(new java.awt.event.MouseAdapter() {
+        closeButtonLabel.setBackground(new java.awt.Color(0, 0, 0));
+        closeButtonLabel.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        closeButtonLabel.setForeground(new java.awt.Color(255, 51, 102));
+        closeButtonLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        closeButtonLabel.setText("X");
+        closeButtonLabel.setToolTipText("Cerrar");
+        closeButtonLabel.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        closeButtonLabel.setAlignmentY(0.0F);
+        closeButtonLabel.setOpaque(true);
+        closeButtonLabel.setPreferredSize(new java.awt.Dimension(50, 50));
+        closeButtonLabel.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                closeButtonMouseClicked(evt);
+                closeButtonLabelMouseClicked(evt);
             }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                closeButtonMouseEntered(evt);
+                closeButtonLabelMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                closeButtonMouseExited(evt);
+                closeButtonLabelMouseExited(evt);
             }
         });
-
-        closeButtonLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        closeButtonLabel.setForeground(new java.awt.Color(255, 51, 102));
-        closeButtonLabel.setText("X");
-        closeButton.add(closeButtonLabel);
-
-        topBarPanel.add(closeButton);
+        topBarPanel.add(closeButtonLabel);
 
         getContentPane().add(topBarPanel, java.awt.BorderLayout.PAGE_START);
 
         mainPanel.setBackground(new java.awt.Color(0, 0, 0));
         mainPanel.setPreferredSize(new java.awt.Dimension(0, 40));
-        mainPanel.setLayout(new java.awt.GridBagLayout());
+        java.awt.GridBagLayout mainPanelLayout = new java.awt.GridBagLayout();
+        mainPanelLayout.columnWidths = new int[] {480, 320};
+        mainPanel.setLayout(mainPanelLayout);
 
-        javax.swing.GroupLayout registroPanelLayout = new javax.swing.GroupLayout(registroPanel);
-        registroPanel.setLayout(registroPanelLayout);
-        registroPanelLayout.setHorizontalGroup(
-            registroPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        registroPanelLayout.setVerticalGroup(
-            registroPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
+        contenidoPanel.setBackground(new java.awt.Color(0, 0, 0));
+        contenidoPanel.setLayout(new java.awt.GridBagLayout());
+
+        logoPanel.setOpaque(false);
+        logoPanel.setPreferredSize(new java.awt.Dimension(0, 0));
+        logoPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 0));
+
+        logoImagen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        logoImagen.setText("jLabel2");
+        logoImagen.setAlignmentX(0.2F);
+        logoImagen.setMaximumSize(new java.awt.Dimension(80, 80));
+        logoImagen.setMinimumSize(new java.awt.Dimension(10, 10));
+        logoImagen.setPreferredSize(new java.awt.Dimension(80, 80));
+        logoImagen.setRequestFocusEnabled(false);
+        ImageIcon iconLogoImagen = (ImageIcon) logoImagen.getIcon();
+        int logoImagenWidth = logoImagen.getPreferredSize().width;
+        int logoImagenHeight = logoImagen.getPreferredSize().height;
+
+        Image iconLogoImagenScaled = iconLogoImagen.getImage().getScaledInstance(logoImagenWidth, logoImagenHeight, Image.SCALE_SMOOTH);
+        logoImagen.setIcon(new ImageIcon(iconLogoImagenScaled));
+        logoPanel.add(logoImagen);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 0.2;
+        gridBagConstraints.insets = new java.awt.Insets(10, 80, 10, 0);
+        contenidoPanel.add(logoPanel, gridBagConstraints);
+
+        formularioPanel.setOpaque(false);
+        formularioPanel.setPreferredSize(new java.awt.Dimension(0, 0));
+        formularioPanel.setLayout(new java.awt.GridLayout(5, 0, 0, 10));
+
+        tituloFormularioLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        tituloFormularioLabel.setForeground(new java.awt.Color(255, 51, 102));
+        tituloFormularioLabel.setText("INICIAR SESIÓN");
+        tituloFormularioLabel.setToolTipText("");
+        formularioPanel.add(tituloFormularioLabel);
+
+        nombreLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        nombreLabel.setForeground(new java.awt.Color(255, 51, 102));
+        nombreLabel.setText("USUARIO");
+        formularioPanel.add(nombreLabel);
+
+        usuarioTextField.setBackground(new java.awt.Color(255, 204, 255));
+        usuarioTextField.setForeground(new java.awt.Color(102, 102, 102));
+        usuarioTextField.setText("Ingrese su nombre de usuario");
+        usuarioTextField.setToolTipText("");
+        usuarioTextField.setPreferredSize(new java.awt.Dimension(70, 22));
+        usuarioTextField.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                usuarioTextFieldFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                usuarioTextFieldFocusLost(evt);
+            }
+        });
+        usuarioTextField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                usuarioTextFieldKeyTyped(evt);
+            }
+        });
+        formularioPanel.add(usuarioTextField);
+
+        passwordLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        passwordLabel.setForeground(new java.awt.Color(255, 51, 102));
+        passwordLabel.setText("CONTRASEÑA");
+        formularioPanel.add(passwordLabel);
+
+        passwordField.setBackground(new java.awt.Color(255, 204, 255));
+        passwordField.setForeground(new java.awt.Color(102, 102, 102));
+        passwordField.setText("123456");
+        passwordField.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                passwordFieldFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                passwordFieldFocusLost(evt);
+            }
+        });
+        passwordField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                passwordFieldKeyTyped(evt);
+            }
+        });
+        formularioPanel.add(passwordField);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 0.6;
+        gridBagConstraints.insets = new java.awt.Insets(10, 80, 10, 0);
+        contenidoPanel.add(formularioPanel, gridBagConstraints);
+
+        iniciarSesionPanel.setOpaque(false);
+        iniciarSesionPanel.setPreferredSize(new java.awt.Dimension(0, 0));
+        java.awt.FlowLayout flowLayout1 = new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 0, 20);
+        flowLayout1.setAlignOnBaseline(true);
+        iniciarSesionPanel.setLayout(flowLayout1);
+
+        iniciarSesionBoton.setBackground(new java.awt.Color(128, 128, 128));
+        iniciarSesionBoton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        iniciarSesionBoton.setForeground(new java.awt.Color(255, 255, 255));
+        iniciarSesionBoton.setText("Iniciar Sesión");
+        iniciarSesionBoton.setBorder(null);
+        iniciarSesionBoton.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        iniciarSesionBoton.setEnabled(false);
+        iniciarSesionBoton.setMaximumSize(new java.awt.Dimension(150, 40));
+        iniciarSesionBoton.setPreferredSize(new java.awt.Dimension(145, 40));
+        iniciarSesionBoton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                iniciarSesionBotonMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                iniciarSesionBotonMouseExited(evt);
+            }
+        });
+        iniciarSesionBoton.addActionListener(this::iniciarSesionBotonActionPerformed);
+        iniciarSesionPanel.add(iniciarSesionBoton);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 0.2;
+        gridBagConstraints.insets = new java.awt.Insets(10, 80, 10, 0);
+        contenidoPanel.add(iniciarSesionPanel, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 0.6;
         gridBagConstraints.weighty = 1.0;
-        mainPanel.add(registroPanel, gridBagConstraints);
+        mainPanel.add(contenidoPanel, gridBagConstraints);
 
-        imagenPanel.setPreferredSize(new java.awt.Dimension(0, 0));
+        tituloPanel.setPreferredSize(new java.awt.Dimension(0, 0));
+        tituloPanel.setLayout(new javax.swing.OverlayLayout(tituloPanel));
 
-        javax.swing.GroupLayout imagenPanelLayout = new javax.swing.GroupLayout(imagenPanel);
-        imagenPanel.setLayout(imagenPanelLayout);
-        imagenPanelLayout.setHorizontalGroup(
-            imagenPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 320, Short.MAX_VALUE)
-        );
-        imagenPanelLayout.setVerticalGroup(
-            imagenPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 460, Short.MAX_VALUE)
-        );
+        tituloLabel.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        tituloLabel.setForeground(new java.awt.Color(255, 51, 102));
+        tituloLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        tituloLabel.setText("<html>\n    <p align=\"center\">Gamers<br />Paradise</p>\n</html>");
+        tituloLabel.setToolTipText("");
+        tituloLabel.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        tituloLabel.setAlignmentY(-1.0F);
+        tituloLabel.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        tituloPanel.add(tituloLabel);
+
+        imagenLateral.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/lateral.png"))); // NOI18N
+        imagenLateral.setMaximumSize(new java.awt.Dimension(1000, 1000));
+        imagenLateral.setMinimumSize(new java.awt.Dimension(10, 10));
+        imagenLateral.setPreferredSize(new java.awt.Dimension(320, 460));
+        ImageIcon iconImagenLateral = (ImageIcon) imagenLateral.getIcon();
+        int imagenLateralWidth = imagenLateral.getPreferredSize().width;
+        int imagenLateralHeight = imagenLateral.getPreferredSize().height;
+
+        Image iconImagenLateralScaled = iconImagenLateral.getImage().getScaledInstance(imagenLateralWidth, imagenLateralHeight, Image.SCALE_SMOOTH);
+        imagenLateral.setIcon(new ImageIcon(iconImagenLateralScaled));
+        tituloPanel.add(imagenLateral);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.weightx = 0.4;
         gridBagConstraints.weighty = 1.0;
-        mainPanel.add(imagenPanel, gridBagConstraints);
+        mainPanel.add(tituloPanel, gridBagConstraints);
 
         getContentPane().add(mainPanel, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void closeButtonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_closeButtonMouseEntered
-        closeButton.setBackground(Color.white);
-    }//GEN-LAST:event_closeButtonMouseEntered
-
-    private void closeButtonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_closeButtonMouseExited
-        closeButton.setBackground(Color.black);
-    }//GEN-LAST:event_closeButtonMouseExited
-
-    private void closeButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_closeButtonMouseClicked
-        this.dispose();
-    }//GEN-LAST:event_closeButtonMouseClicked
 
     private void topBarPanelMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_topBarPanelMousePressed
         this.mouseX = evt.getX();
@@ -169,9 +298,103 @@ public class InterfazBonita extends javax.swing.JFrame {
     private void topBarPanelMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_topBarPanelMouseDragged
         int x = evt.getXOnScreen();
         int y = evt.getYOnScreen();
-        
+
         this.setLocation(x - mouseX, y - mouseY);
     }//GEN-LAST:event_topBarPanelMouseDragged
+
+    private void closeButtonLabelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_closeButtonLabelMouseClicked
+        this.dispose();
+    }//GEN-LAST:event_closeButtonLabelMouseClicked
+
+    private void closeButtonLabelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_closeButtonLabelMouseEntered
+        closeButtonLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        closeButtonLabel.setBackground(Color.WHITE);
+    }//GEN-LAST:event_closeButtonLabelMouseEntered
+
+    private void closeButtonLabelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_closeButtonLabelMouseExited
+        closeButtonLabel.setCursor(Cursor.getDefaultCursor());
+        closeButtonLabel.setBackground(Color.BLACK);
+    }//GEN-LAST:event_closeButtonLabelMouseExited
+
+    private void iniciarSesionBotonMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_iniciarSesionBotonMouseEntered
+        if (iniciarSesionBoton.isEnabled()) {
+            iniciarSesionBoton.setBackground(Color.WHITE);
+            iniciarSesionBoton.setForeground(CUSTOM_MAGENTA);
+        }
+    }//GEN-LAST:event_iniciarSesionBotonMouseEntered
+
+    private void iniciarSesionBotonMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_iniciarSesionBotonMouseExited
+        if (iniciarSesionBoton.isEnabled()) {
+            iniciarSesionBoton.setBackground(CUSTOM_MAGENTA);
+            iniciarSesionBoton.setForeground(Color.WHITE);
+        } else {
+            iniciarSesionBoton.setBackground(Color.GRAY);
+        }
+    }//GEN-LAST:event_iniciarSesionBotonMouseExited
+
+    private void iniciarSesionBotonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_iniciarSesionBotonActionPerformed
+        String usuario = usuarioTextField.getText();
+        String password = String.valueOf(passwordField.getPassword());
+
+        String mensaje = String.format("Datos de login:%nUsuario: %s%nContraseña: %s", usuario, password);
+        
+        JOptionPane.showMessageDialog(rootPane, mensaje);
+    }//GEN-LAST:event_iniciarSesionBotonActionPerformed
+
+    private void usuarioTextFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_usuarioTextFieldKeyTyped
+        comprobarCamposFormulario();
+    }//GEN-LAST:event_usuarioTextFieldKeyTyped
+
+    private void passwordFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_passwordFieldKeyTyped
+        comprobarCamposFormulario();
+    }//GEN-LAST:event_passwordFieldKeyTyped
+
+    private void usuarioTextFieldFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_usuarioTextFieldFocusGained
+        ocultarPlaceholder(usuarioTextField, placeholderUsuario);
+    }//GEN-LAST:event_usuarioTextFieldFocusGained
+
+    private void usuarioTextFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_usuarioTextFieldFocusLost
+        mostrarPlaceholder(usuarioTextField, placeholderUsuario);
+    }//GEN-LAST:event_usuarioTextFieldFocusLost
+
+    private void passwordFieldFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_passwordFieldFocusGained
+        ocultarPlaceholder(passwordField, placeholderPassword);
+    }//GEN-LAST:event_passwordFieldFocusGained
+
+    private void passwordFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_passwordFieldFocusLost
+        mostrarPlaceholder(passwordField, placeholderPassword);
+    }//GEN-LAST:event_passwordFieldFocusLost
+
+    private void comprobarCamposFormulario() {
+        String valorUsuario = usuarioTextField.getText();
+        String valorPassword = String.valueOf(passwordField.getPassword());
+        
+        if ((!valorUsuario.isBlank() && !valorPassword.isBlank())
+                && (!valorUsuario.equals(placeholderUsuario) && !valorPassword.equals(placeholderPassword))) {
+            if (!iniciarSesionBoton.isEnabled()) {
+                iniciarSesionBoton.setEnabled(true);
+                iniciarSesionBoton.setForeground(Color.WHITE);
+                iniciarSesionBoton.setBackground(CUSTOM_MAGENTA);
+            }
+        } else {
+            iniciarSesionBoton.setEnabled(false);
+            iniciarSesionBoton.setBackground(Color.GRAY);
+        }
+    }
+
+    private void ocultarPlaceholder(JTextField campo, String placeholder) {
+        if (campo.getText().equals(placeholder)) {
+            campo.setText("");
+            campo.setForeground(Color.BLACK);
+        }
+    }
+
+    private void mostrarPlaceholder(JTextField campo, String placeholder) {
+        if (campo.getText().isEmpty()) {
+            campo.setText(placeholder);
+            campo.setForeground(Color.GRAY);
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -182,7 +405,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
-        try {
+ /* try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
@@ -191,7 +414,7 @@ public class InterfazBonita extends javax.swing.JFrame {
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
+        } */
         //</editor-fold>
 
         /* Create and display the form */
@@ -199,12 +422,22 @@ public class InterfazBonita extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel closeButton;
     private javax.swing.JLabel closeButtonLabel;
-    private javax.swing.JPanel imagenPanel;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel contenidoPanel;
+    private javax.swing.JPanel formularioPanel;
+    private javax.swing.JLabel imagenLateral;
+    private javax.swing.JButton iniciarSesionBoton;
+    private javax.swing.JPanel iniciarSesionPanel;
+    private javax.swing.JLabel logoImagen;
+    private javax.swing.JPanel logoPanel;
     private javax.swing.JPanel mainPanel;
-    private javax.swing.JPanel registroPanel;
+    private javax.swing.JLabel nombreLabel;
+    private javax.swing.JPasswordField passwordField;
+    private javax.swing.JLabel passwordLabel;
+    private javax.swing.JLabel tituloFormularioLabel;
+    private javax.swing.JLabel tituloLabel;
+    private javax.swing.JPanel tituloPanel;
     private javax.swing.JPanel topBarPanel;
+    private javax.swing.JTextField usuarioTextField;
     // End of variables declaration//GEN-END:variables
 }
