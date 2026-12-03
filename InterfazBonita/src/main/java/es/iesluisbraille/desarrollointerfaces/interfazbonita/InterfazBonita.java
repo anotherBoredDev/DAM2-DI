@@ -25,6 +25,9 @@ public class InterfazBonita extends javax.swing.JFrame {
 
     private final Color CUSTOM_MAGENTA = new Color(255, 51, 102);
 
+    private Font robotoBoldFont;
+    private Font robotoRegularFont;
+
     private int mouseX;
     private int mouseY;
 
@@ -35,6 +38,20 @@ public class InterfazBonita extends javax.swing.JFrame {
      * Creates new form InterfazBonita
      */
     public InterfazBonita() {
+        try {
+            InputStream is = getClass().getResourceAsStream("/fonts/Roboto-Bold.ttf");
+            robotoBoldFont = Font.createFont(Font.TRUETYPE_FONT, is);
+            is = getClass().getResourceAsStream("/fonts/Roboto-Regular.ttf");
+            robotoRegularFont = Font.createFont(Font.TRUETYPE_FONT, is);
+        } catch (FontFormatException | IOException e) {
+            if (robotoBoldFont == null) {
+                robotoBoldFont = new Font("SansSerif", Font.BOLD, 14);
+            }
+            if (robotoRegularFont == null) {
+                robotoRegularFont = new Font("SansSerif", Font.PLAIN, 14);
+            }
+        }
+
         initComponents();
     }
 
@@ -150,18 +167,20 @@ public class InterfazBonita extends javax.swing.JFrame {
         formularioPanel.setPreferredSize(new java.awt.Dimension(0, 0));
         formularioPanel.setLayout(new java.awt.GridLayout(5, 0, 0, 10));
 
-        tituloFormularioLabel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        tituloFormularioLabel.setFont(robotoBoldFont.deriveFont(24f)
+        );
         tituloFormularioLabel.setForeground(new java.awt.Color(255, 51, 102));
         tituloFormularioLabel.setText("INICIAR SESIÓN");
         tituloFormularioLabel.setToolTipText("");
         formularioPanel.add(tituloFormularioLabel);
 
-        nombreLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        nombreLabel.setFont(robotoBoldFont.deriveFont(14f));
         nombreLabel.setForeground(new java.awt.Color(255, 51, 102));
         nombreLabel.setText("USUARIO");
         formularioPanel.add(nombreLabel);
 
         usuarioTextField.setBackground(new java.awt.Color(255, 204, 255));
+        usuarioTextField.setFont(robotoRegularFont.deriveFont(14f));
         usuarioTextField.setForeground(new java.awt.Color(102, 102, 102));
         usuarioTextField.setText("Ingrese su nombre de usuario");
         usuarioTextField.setToolTipText("");
@@ -181,12 +200,13 @@ public class InterfazBonita extends javax.swing.JFrame {
         });
         formularioPanel.add(usuarioTextField);
 
-        passwordLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        passwordLabel.setFont(robotoBoldFont.deriveFont(14f));
         passwordLabel.setForeground(new java.awt.Color(255, 51, 102));
         passwordLabel.setText("CONTRASEÑA");
         formularioPanel.add(passwordLabel);
 
         passwordField.setBackground(new java.awt.Color(255, 204, 255));
+        passwordField.setFont(robotoRegularFont.deriveFont(14f));
         passwordField.setForeground(new java.awt.Color(102, 102, 102));
         passwordField.setText("123456");
         passwordField.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -220,7 +240,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         iniciarSesionPanel.setLayout(flowLayout1);
 
         iniciarSesionBoton.setBackground(new java.awt.Color(128, 128, 128));
-        iniciarSesionBoton.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        iniciarSesionBoton.setFont(robotoBoldFont.deriveFont(18f));
         iniciarSesionBoton.setForeground(new java.awt.Color(255, 255, 255));
         iniciarSesionBoton.setText("Iniciar Sesión");
         iniciarSesionBoton.setBorder(null);
@@ -257,7 +277,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         tituloPanel.setPreferredSize(new java.awt.Dimension(0, 0));
         tituloPanel.setLayout(new javax.swing.OverlayLayout(tituloPanel));
 
-        tituloLabel.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
+        tituloLabel.setFont(robotoBoldFont.deriveFont(Font.BOLD, 48f));
         tituloLabel.setForeground(new java.awt.Color(255, 51, 102));
         tituloLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         tituloLabel.setText("<html>\n    <p align=\"center\">Gamers<br />Paradise</p>\n</html>");
@@ -337,7 +357,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         String password = String.valueOf(passwordField.getPassword());
 
         String mensaje = String.format("Datos de login:%nUsuario: %s%nContraseña: %s", usuario, password);
-        
+
         JOptionPane.showMessageDialog(rootPane, mensaje);
     }//GEN-LAST:event_iniciarSesionBotonActionPerformed
 
@@ -368,7 +388,7 @@ public class InterfazBonita extends javax.swing.JFrame {
     private void comprobarCamposFormulario() {
         String valorUsuario = usuarioTextField.getText();
         String valorPassword = String.valueOf(passwordField.getPassword());
-        
+
         if ((!valorUsuario.isBlank() && !valorPassword.isBlank())
                 && (!valorUsuario.equals(placeholderUsuario) && !valorPassword.equals(placeholderPassword))) {
             if (!iniciarSesionBoton.isEnabled()) {
