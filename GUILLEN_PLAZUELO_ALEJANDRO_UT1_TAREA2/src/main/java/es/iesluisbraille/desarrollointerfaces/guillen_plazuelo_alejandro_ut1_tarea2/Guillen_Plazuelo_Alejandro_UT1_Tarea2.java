@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package es.iesluisbraille.desarrollointerfaces.interfazbonita;
+package es.iesluisbraille.desarrollointerfaces.guillen_plazuelo_alejandro_ut1_tarea2;
 
 import java.awt.Color;
 import java.awt.Cursor;
@@ -19,9 +19,9 @@ import javax.swing.JTextField;
  *
  * @author Alumno Mañana
  */
-public class InterfazBonita extends javax.swing.JFrame {
+public class Guillen_Plazuelo_Alejandro_UT1_Tarea2 extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InterfazBonita.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Guillen_Plazuelo_Alejandro_UT1_Tarea2.class.getName());
 
     private final Color CUSTOM_MAGENTA = new Color(255, 51, 102);
 
@@ -37,7 +37,7 @@ public class InterfazBonita extends javax.swing.JFrame {
     /**
      * Creates new form InterfazBonita
      */
-    public InterfazBonita() {
+    public Guillen_Plazuelo_Alejandro_UT1_Tarea2() {
         try {
             InputStream is = getClass().getResourceAsStream("/fonts/Roboto-Bold.ttf");
             robotoBoldFont = Font.createFont(Font.TRUETYPE_FONT, is);
@@ -84,6 +84,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         imagenLateral = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMinimumSize(new java.awt.Dimension(800, 500));
         setUndecorated(true);
         setPreferredSize(new java.awt.Dimension(800, 500));
         setResizable(false);
@@ -438,7 +439,7 @@ public class InterfazBonita extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new InterfazBonita().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Guillen_Plazuelo_Alejandro_UT1_Tarea2().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
