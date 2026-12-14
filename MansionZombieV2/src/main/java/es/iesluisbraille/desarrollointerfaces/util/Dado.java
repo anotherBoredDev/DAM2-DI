@@ -1,4 +1,4 @@
-package es.iesluisbraille.desarrollointerfaces;
+package es.iesluisbraille.desarrollointerfaces.util;
 
 import java.util.Random;
 

@@ -1,4 +1,6 @@
-package es.iesluisbraille.desarrollointerfaces;
+package es.iesluisbraille.desarrollointerfaces.modelo.entidades;
+
+import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
 public abstract class Personaje {
     private final String nombre;

@@ -1,4 +1,6 @@
-package es.iesluisbraille.desarrollointerfaces;
+package es.iesluisbraille.desarrollointerfaces.modelo.entidades;
+
+import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
 public class Superviviente extends Personaje {
     private boolean tieneBotiquin = false;

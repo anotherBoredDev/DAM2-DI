@@ -1,4 +1,10 @@
-package es.iesluisbraille.desarrollointerfaces;
+package es.iesluisbraille.desarrollointerfaces.vista.consola;
+
+import es.iesluisbraille.desarrollointerfaces.modelo.mundo.EstadoJuego;
+import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ReporteAtaque;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
 
 public class Partida {
     private final GestorJuego gestorJuego;

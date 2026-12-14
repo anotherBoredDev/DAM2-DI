@@ -1,10 +1,18 @@
-package es.iesluisbraille.desarrollointerfaces;
+package es.iesluisbraille.desarrollointerfaces.logica;
+
+import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Superviviente;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
+import es.iesluisbraille.desarrollointerfaces.modelo.mundo.EstadoJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.mundo.Habitacion;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ReporteAtaque;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
+import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
 import java.util.List;
 
 public class GestorJuego {
     private EstadoJuego estado;
-    private Superviviente  superviviente;
+    private Superviviente superviviente;
     private Habitacion[] habitaciones;
     private int habitacionActualIndex;
 

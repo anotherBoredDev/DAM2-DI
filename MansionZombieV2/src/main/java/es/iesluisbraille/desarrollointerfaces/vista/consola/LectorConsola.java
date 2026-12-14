@@ -1,4 +1,4 @@
-package es.iesluisbraille.desarrollointerfaces;
+package es.iesluisbraille.desarrollointerfaces.vista.consola;
 
 import java.util.Scanner;
 
