@@ -12,9 +12,15 @@
     {
       devShells.${system}.default = pkgs.mkShell {
         packages = [
-          pkgs.netbeans
           pkgs.jdk21
+          pkgs.maven
+          pkgs.netbeans
+          pkgs.intellij-idea
         ];
+
+        shellHook = ''
+          export JAVA_HOME="${pkgs.jdk21.home}"
+        '';
       };
     };
 }
