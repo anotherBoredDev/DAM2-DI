@@ -6,11 +6,11 @@ import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ReporteAtaque;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
 
-public class Partida {
+public class PartidaConsola {
     private final GestorJuego gestorJuego;
     private final LectorConsola lectorConsola;
 
-    public Partida(GestorJuego gestorJuego, LectorConsola lectorConsola) {
+    public PartidaConsola(GestorJuego gestorJuego, LectorConsola lectorConsola) {
         this.gestorJuego = gestorJuego;
         this.lectorConsola = lectorConsola;
     }

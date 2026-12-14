@@ -1,15 +1,26 @@
 package es.iesluisbraille.desarrollointerfaces;
 
-import es.iesluisbraille.desarrollointerfaces.vista.consola.LectorConsola;
-import es.iesluisbraille.desarrollointerfaces.vista.consola.Partida;
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
+import es.iesluisbraille.desarrollointerfaces.vista.consola.LectorConsola;
+import es.iesluisbraille.desarrollointerfaces.vista.consola.PartidaConsola;
+import es.iesluisbraille.desarrollointerfaces.vista.gui.VentanaPrincipal;
+
+import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
         GestorJuego gestorJuego = new GestorJuego();
-        LectorConsola lectorConsola = new LectorConsola();
-        Partida partida = new Partida(gestorJuego, lectorConsola);
+        boolean modoConsola = args.length > 0 && args[0].equals("--consola");
 
-        partida.iniciar();
+        if (modoConsola) {
+            LectorConsola lectorConsola = new LectorConsola();
+            PartidaConsola partidaConsola = new PartidaConsola(gestorJuego, lectorConsola);
+            partidaConsola.iniciar();
+        } else {
+            SwingUtilities.invokeLater(() -> {
+                VentanaPrincipal ventanaPrincipal = new VentanaPrincipal(gestorJuego);
+                ventanaPrincipal.setVisible(true);
+            });
+        }
     }
 }
