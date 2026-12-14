@@ -12,7 +12,7 @@ import java.util.List;
 
 public class GestorJuego {
     private EstadoJuego estado;
-    private Superviviente superviviente;
+    private final Superviviente superviviente;
     private Habitacion[] habitaciones;
     private int habitacionActualIndex;
 

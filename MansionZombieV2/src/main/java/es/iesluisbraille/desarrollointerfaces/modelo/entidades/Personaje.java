@@ -5,8 +5,8 @@ import es.iesluisbraille.desarrollointerfaces.util.Dado;
 public abstract class Personaje {
     private final String nombre;
     private final int vidaMax;
-    private int vida;
     private final int fuerza;
+    private int vida;
 
     public Personaje(String nombre, int vidaMax, int fuerza) {
         this.nombre = nombre;
