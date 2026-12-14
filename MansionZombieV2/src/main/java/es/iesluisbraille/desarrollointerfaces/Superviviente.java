@@ -1,3 +1,5 @@
+package es.iesluisbraille.desarrollointerfaces;
+
 public class Superviviente extends Personaje {
     private boolean tieneBotiquin = false;
     private int cantidadArmas = 0;

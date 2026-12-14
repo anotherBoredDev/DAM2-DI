@@ -1,3 +1,5 @@
+package es.iesluisbraille.desarrollointerfaces;
+
 import java.util.Random;
 
 public class Dado {

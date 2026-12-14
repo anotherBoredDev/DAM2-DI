@@ -1,3 +1,5 @@
+package es.iesluisbraille.desarrollointerfaces;
+
 public class Partida {
     private final GestorJuego gestorJuego;
     private final LectorConsola lectorConsola;

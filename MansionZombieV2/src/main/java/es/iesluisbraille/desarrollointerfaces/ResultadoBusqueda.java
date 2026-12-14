@@ -1,3 +1,5 @@
+package es.iesluisbraille.desarrollointerfaces;
+
 public enum ResultadoBusqueda {
     RUIDO_SIN_CONSECUENCIAS,
     RUIDO_UN_ZOMBIE,

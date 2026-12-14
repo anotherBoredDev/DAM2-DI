@@ -1,3 +1,5 @@
+package es.iesluisbraille.desarrollointerfaces;
+
 public abstract class Personaje {
     private final String nombre;
     private final int vidaMax;

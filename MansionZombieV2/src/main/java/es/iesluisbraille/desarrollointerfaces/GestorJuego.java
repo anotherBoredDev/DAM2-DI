@@ -1,3 +1,5 @@
+package es.iesluisbraille.desarrollointerfaces;
+
 import java.util.List;
 
 public class GestorJuego {
