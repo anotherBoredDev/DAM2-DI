@@ -15,4 +15,5 @@
 /PRACTICAR/EjercicioJuegoCuadrado/build/
 
 # Ficheros locales
+/.direnv/
 .envrc
