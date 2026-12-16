@@ -74,6 +74,32 @@ public class PanelExploracion extends JPanel {
         };
 
         crearEstadisticas(etiquetasHabitacion, camposHabitacion, panel, gbc);
+
+        // Valores específicos para los botones
+        gbc.insets = new Insets(10, 20, 5, 5);
+        gbc.gridx = 0;
+        gbc.gridwidth = 2;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.anchor = GridBagConstraints.WEST;
+        gbc.weighty = 0;
+
+        // Botones de acción
+        gbc.gridy++;
+        btnLuchar = new JButton("Luchar");
+        panel.add(btnLuchar, gbc);
+
+        gbc.gridy++;
+        btnCurar = new JButton("Curarse");
+        panel.add(btnCurar, gbc);
+
+        gbc.gridy++;
+        btnBuscar = new JButton("Buscar");
+        panel.add(btnBuscar, gbc);
+
+        gbc.gridy++;
+        btnAvanzar = new JButton("Avanzar");
+        panel.add(btnAvanzar, gbc);
+
         return panel;
     }
 
