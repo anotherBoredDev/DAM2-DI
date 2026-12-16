@@ -1,4 +1,4 @@
-package es.iesluisbraille.desarrollointerfaces.modelo.mundo;
+package es.iesluisbraille.desarrollointerfaces.modelo;
 
 public enum EstadoJuego {
     EXPLORACION,
