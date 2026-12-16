@@ -1,22 +1,19 @@
 package es.iesluisbraille.desarrollointerfaces.vista.gui;
 
-import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class VentanaPrincipal extends JFrame {
-    private final GestorJuego gestorJuego;
 
     private final CardLayout cardLayout;
     private final JPanel contenedorPantallas;
 
-    public VentanaPrincipal(GestorJuego gestorJuego) {
-        this.gestorJuego = gestorJuego;
+    public VentanaPrincipal(AccionesMenu accionesMenu) {
         cardLayout = new CardLayout();
         contenedorPantallas = new JPanel(cardLayout);
 
-        PanelMenuPrincipal panelMenu = new PanelMenuPrincipal();
+        PanelMenuPrincipal panelMenu = new PanelMenuPrincipal(accionesMenu);
         PanelJuego panelJuego = new PanelJuego();
 
         contenedorPantallas.add(panelMenu, "MENU");

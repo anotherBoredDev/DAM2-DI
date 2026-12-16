@@ -11,7 +11,7 @@ public class PanelMenuPrincipal extends JPanel {
     private JButton btnCargarPartida;
     private JButton btnHistorico;
 
-    public PanelMenuPrincipal() {
+    public PanelMenuPrincipal(AccionesMenu accionesMenu) {
         setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
@@ -30,21 +30,25 @@ public class PanelMenuPrincipal extends JPanel {
         JPanel panelNuevaPartida = new JPanel(new BorderLayout(5, 0));
         btnJugar = new JButton("Nueva Partida");
         comboDificultad = new JComboBox<>(Dificultad.values());
-        // TODO: Evento de iniciar partida
+        btnJugar.addActionListener(e -> {
+            Dificultad d = (Dificultad) comboDificultad.getSelectedItem();
+            accionesMenu.iniciarPartida(d);
+        });
         panelNuevaPartida.add(btnJugar, BorderLayout.CENTER);
         panelNuevaPartida.add(comboDificultad, BorderLayout.EAST);
         panelBotones.add(panelNuevaPartida);
 
         // Botón Cargar Partida
         btnCargarPartida = new JButton("Cargar Partida");
-        // TODO: Evento de cargar partida
+        btnCargarPartida.addActionListener(e -> accionesMenu.cargarPartida());
         panelBotones.add(btnCargarPartida);
 
         // Botón Histórico
         btnHistorico = new JButton("Ver Histórico");
-        // TODO: Evento de ver histórico
+        btnHistorico.addActionListener(e -> accionesMenu.verHistorico());
         panelBotones.add(btnHistorico);
 
+        // Añadir Panel Botones al layout principal
         gbc.gridy = 1;
         add(panelBotones, gbc);
     }
