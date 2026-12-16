@@ -30,10 +30,11 @@ public class VentanaPrincipal extends JFrame {
 
     private void configurarVentana() {
         setTitle("Mansion Zombie");
-        getContentPane().setPreferredSize(new Dimension(800, 400));
+        getContentPane().setPreferredSize(new Dimension(600, 400));
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         pack();
+        setMinimumSize(getSize());
         setLocationRelativeTo(null);
     }
 }
