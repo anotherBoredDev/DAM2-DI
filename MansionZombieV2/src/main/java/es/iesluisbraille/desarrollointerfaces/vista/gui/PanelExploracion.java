@@ -26,6 +26,7 @@ public class PanelExploracion extends JPanel {
 
         add(crearPanelEstadisticas(), BorderLayout.WEST);
         add(crearPanelHabitacionYAcciones(), BorderLayout.EAST);
+        add(crearPanelOpciones(), BorderLayout.SOUTH);
     }
 
     private JPanel crearPanelEstadisticas() {
@@ -76,7 +77,7 @@ public class PanelExploracion extends JPanel {
         crearEstadisticas(etiquetasHabitacion, camposHabitacion, panel, gbc);
 
         // Valores específicos para los botones
-        gbc.insets = new Insets(10, 20, 5, 5);
+        gbc.insets = new Insets(10, 20, 0, 0);
         gbc.gridx = 0;
         gbc.gridwidth = 2;
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -99,6 +100,15 @@ public class PanelExploracion extends JPanel {
         gbc.gridy++;
         btnAvanzar = new JButton("Avanzar");
         panel.add(btnAvanzar, gbc);
+
+        return panel;
+    }
+
+    private JPanel crearPanelOpciones() {
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+
+        btnGuardar = new JButton("Guardar");
+        panel.add(btnGuardar);
 
         return panel;
     }
