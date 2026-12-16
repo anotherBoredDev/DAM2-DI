@@ -1,5 +1,6 @@
 package es.iesluisbraille.desarrollointerfaces;
 
+import es.iesluisbraille.desarrollointerfaces.controlador.ControladorGUI;
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 import es.iesluisbraille.desarrollointerfaces.vista.consola.LectorConsola;
 import es.iesluisbraille.desarrollointerfaces.vista.consola.PartidaConsola;
@@ -18,8 +19,8 @@ public class Main {
             partidaConsola.iniciar();
         } else {
             SwingUtilities.invokeLater(() -> {
-                VentanaPrincipal ventanaPrincipal = new VentanaPrincipal(gestorJuego);
-                ventanaPrincipal.setVisible(true);
+                ControladorGUI controladorGUI = new ControladorGUI(gestorJuego);
+                controladorGUI.iniciar();
             });
         }
     }
