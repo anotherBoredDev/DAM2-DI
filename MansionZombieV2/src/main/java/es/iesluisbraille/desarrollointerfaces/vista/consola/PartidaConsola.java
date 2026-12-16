@@ -1,8 +1,9 @@
 package es.iesluisbraille.desarrollointerfaces.vista.consola;
 
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
-import es.iesluisbraille.desarrollointerfaces.modelo.mundo.EstadoJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ReporteAtaque;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
 
@@ -17,8 +18,15 @@ public class PartidaConsola {
 
     public void iniciar() {
         mostrarMenuPrincipal();
-        int dificultad = lectorConsola.leerEnteroEnRango("Opción", 1, 2);
-        procesarDificultad(dificultad);
+        int dificultadUsuario = lectorConsola.leerEnteroEnRango("Opción", 1, 2);
+
+        Dificultad dificultad = switch (dificultadUsuario) {
+            case 1 -> Dificultad.FACIL;
+            case 2 -> Dificultad.DIFICIL;
+            default -> throw new IllegalArgumentException("No existe esa dificultad: " + dificultadUsuario);
+        };
+
+        gestorJuego.iniciarJuego(dificultad);
 
         while (gestorJuego.getEstado() != EstadoJuego.GANADO && gestorJuego.getEstado() != EstadoJuego.PERDIDO) {
             mostrarMenuAcciones();
@@ -124,14 +132,6 @@ public class PartidaConsola {
             case PROTECCION_CONSEGUIDA -> System.out.println("Has conseguido una protección.");
             case ARMA_CONSEGUIDA -> System.out.println("Has conseguido un arma.");
             case SIN_INTENTOS -> System.out.println("No te quedan intentos de búsqueda.");
-        }
-    }
-
-    private void procesarDificultad(int dificultad) {
-        switch (dificultad) {
-            case 1 -> gestorJuego.iniciarJuego(5);
-            case 2 -> gestorJuego.iniciarJuego(10);
-            default -> System.out.println("Error: Valor de dificultad incorrecto (1-2)");
         }
     }
 

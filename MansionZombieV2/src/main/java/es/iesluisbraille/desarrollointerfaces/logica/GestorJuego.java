@@ -1,8 +1,9 @@
 package es.iesluisbraille.desarrollointerfaces.logica;
 
+import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Superviviente;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
-import es.iesluisbraille.desarrollointerfaces.modelo.mundo.EstadoJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.mundo.Habitacion;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ReporteAtaque;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
@@ -33,7 +34,13 @@ public class GestorJuego {
         }
     }
 
-    public void iniciarJuego(int numeroHabitaciones) {
+    public void iniciarJuego(Dificultad dificultad) {
+        int numeroHabitaciones = switch (dificultad) {
+            case FACIL -> 5;
+            case NORMAL -> 7;
+            case DIFICIL -> 10;
+        };
+
         habitaciones = new Habitacion[numeroHabitaciones];
 
         for (int i = 0; i < numeroHabitaciones; i++) {
