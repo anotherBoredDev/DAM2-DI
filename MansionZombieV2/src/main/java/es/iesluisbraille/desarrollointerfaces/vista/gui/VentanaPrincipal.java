@@ -14,10 +14,10 @@ public class VentanaPrincipal extends JFrame {
         contenedorPantallas = new JPanel(cardLayout);
 
         PanelMenuPrincipal panelMenu = new PanelMenuPrincipal(accionesMenu);
-        PanelJuego panelJuego = new PanelJuego();
+        PanelExploracion panelExploracion = new PanelExploracion();
 
         contenedorPantallas.add(panelMenu, "MENU");
-        contenedorPantallas.add(panelJuego, "JUEGO");
+        contenedorPantallas.add(panelExploracion, "EXPLORACION");
 
         add(contenedorPantallas);
         configurarVentana();
