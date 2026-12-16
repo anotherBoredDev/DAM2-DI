@@ -22,15 +22,20 @@ public class PanelExploracion extends JPanel {
 
     public PanelExploracion() {
         setLayout(new BorderLayout(15, 15));
-        setBorder(BorderFactory.createEmptyBorder(0, 10, 20, 10));
+        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Paneles principales
-        JPanel panelEstadisticas = new JPanel(new GridBagLayout());
-        JPanel panelHabitacionYAcciones = new JPanel(new GridBagLayout());
+        add(crearPanelEstadisticas(), BorderLayout.WEST);
+        add(crearPanelHabitacionYAcciones(), BorderLayout.EAST);
+    }
+
+    private JPanel crearPanelEstadisticas() {
+        JPanel panel = new JPanel(new GridBagLayout());
+
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(10, 10, 10, 10);
+        gbc.insets = new Insets(0, 0, 20, 20);
         gbc.fill = GridBagConstraints.NONE;
 
+        // Elementos Panel Estadísticas Jugador
         String[] etiquetasEstadisticas = {
                 "Puntos de vida:",
                 "Cantidad de protecciones:",
@@ -47,11 +52,29 @@ public class PanelExploracion extends JPanel {
                 txtIntentosBusqueda = crearCampoEstadistica("0"),
         };
 
-        // Elementos Panel Estadísticas Jugador
-        crearEstadisticas(etiquetasEstadisticas, camposEstadisticas, panelEstadisticas, gbc);
+        crearEstadisticas(etiquetasEstadisticas, camposEstadisticas, panel, gbc);
+        return panel;
+    }
 
-        // Añadir elementos al panel principal
-        add(panelEstadisticas, BorderLayout.WEST);
+    private JPanel crearPanelHabitacionYAcciones() {
+        JPanel panel = new JPanel(new GridBagLayout());
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(0, 20, 20, 0);
+        gbc.fill = GridBagConstraints.NONE;
+
+        String[] etiquetasHabitacion = {
+                "Habitación actual:",
+                "Zombies:"
+        };
+
+        JTextField[] camposHabitacion = {
+                txtNumHabitacion = crearCampoEstadistica("0/0"),
+                txtCantZombies = crearCampoEstadistica("0")
+        };
+
+        crearEstadisticas(etiquetasHabitacion, camposHabitacion, panel, gbc);
+        return panel;
     }
 
     private void crearEstadisticas(String[] etiquetas, JTextField[] campos, JPanel panel, GridBagConstraints gbc) {
