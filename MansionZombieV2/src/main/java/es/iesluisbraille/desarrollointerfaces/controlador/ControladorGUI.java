@@ -23,7 +23,7 @@ public class ControladorGUI implements AccionesMenu {
     @Override
     public void iniciarPartida(Dificultad dificultad) {
         gestorJuego.iniciarJuego(dificultad);
-        vista.mostrarJuego();
+        vista.mostrarExploracion();
         System.out.println("LOG: Partida cargada en dificultad " + dificultad);
     }
 

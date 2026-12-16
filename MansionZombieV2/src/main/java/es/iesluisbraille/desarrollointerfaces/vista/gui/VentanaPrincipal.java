@@ -1,6 +1,8 @@
 package es.iesluisbraille.desarrollointerfaces.vista.gui;
 
 
+import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -17,14 +19,13 @@ public class VentanaPrincipal extends JFrame {
         PanelExploracion panelExploracion = new PanelExploracion();
 
         contenedorPantallas.add(panelMenu, "MENU");
-        contenedorPantallas.add(panelExploracion, "EXPLORACION");
-
+        contenedorPantallas.add(panelExploracion, EstadoJuego.EXPLORACION.name());
         add(contenedorPantallas);
         configurarVentana();
     }
 
-    public void mostrarJuego() {
-        cardLayout.show(contenedorPantallas, "JUEGO");
+    public void mostrarExploracion() {
+        cardLayout.show(contenedorPantallas, EstadoJuego.EXPLORACION.name());
     }
 
     private void configurarVentana() {
