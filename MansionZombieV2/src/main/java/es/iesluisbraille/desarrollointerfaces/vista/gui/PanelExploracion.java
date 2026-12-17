@@ -1,5 +1,7 @@
 package es.iesluisbraille.desarrollointerfaces.vista.gui;
 
+import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -145,5 +147,32 @@ public class PanelExploracion extends JPanel {
         tf.setEditable(false);
         tf.setHorizontalAlignment(JTextField.CENTER);
         return tf;
+    }
+
+    public void actualizarBotones(EstadoJuego estado) {
+        if (estado == EstadoJuego.COMBATE) {
+            btnLuchar.setEnabled(true);
+            btnCurar.setEnabled(false);
+            btnBuscar.setEnabled(false);
+            btnAvanzar.setEnabled(false);
+        } else if (estado == EstadoJuego.EXPLORACION){
+            btnLuchar.setEnabled(false);
+            btnCurar.setEnabled(true);
+            btnBuscar.setEnabled(true);
+            btnAvanzar.setEnabled(true);
+        }
+    }
+
+    public void actualizarEstadisticasSuperviviente(int vida, int protecciones, int armas, boolean botiquin, int busquedas) {
+        txtPuntosVida.setText(String.valueOf(vida));
+        txtCantProtecciones.setText(String.valueOf(protecciones));
+        txtCantArmas.setText(String.valueOf(armas));
+        txtTieneBotiquin.setText(botiquin ? "Sí" : "No");
+        txtIntentosBusqueda.setText(String.valueOf(busquedas));
+    }
+
+    public void actualizarDatosHabitacion( int numHabitacion, int maxHabitacion, int zombies) {
+        txtNumHabitacion.setText(numHabitacion + "/" + maxHabitacion);
+        txtCantZombies.setText(String.valueOf(zombies));
     }
 }
