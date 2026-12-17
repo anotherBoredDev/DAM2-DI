@@ -7,16 +7,18 @@ import javax.swing.*;
 import java.awt.*;
 
 public class VentanaPrincipal extends JFrame {
-
     private final CardLayout cardLayout;
     private final JPanel contenedorPantallas;
+
+    private PanelMenuPrincipal panelMenu;
+    private PanelExploracion panelExploracion;
 
     public VentanaPrincipal(AccionesMenu accionesMenu) {
         cardLayout = new CardLayout();
         contenedorPantallas = new JPanel(cardLayout);
 
-        PanelMenuPrincipal panelMenu = new PanelMenuPrincipal(accionesMenu);
-        PanelExploracion panelExploracion = new PanelExploracion();
+        panelMenu = new PanelMenuPrincipal(accionesMenu);
+        panelExploracion = new PanelExploracion();
 
         contenedorPantallas.add(panelMenu, "MENU");
         contenedorPantallas.add(panelExploracion, EstadoJuego.EXPLORACION.name());
@@ -26,6 +28,18 @@ public class VentanaPrincipal extends JFrame {
 
     public void mostrarExploracion() {
         cardLayout.show(contenedorPantallas, EstadoJuego.EXPLORACION.name());
+    }
+
+    public void actualizarBotonesExploracion(EstadoJuego estado) {
+        panelExploracion.actualizarBotones(estado);
+    }
+
+    public void actualizarEstadisticasExploracion(int vida, int protecciones, int armas, boolean botiquin, int busquedas) {
+        panelExploracion.actualizarEstadisticasSuperviviente(vida, protecciones, armas, botiquin, busquedas);
+    }
+
+    public void actualizarHabitacionExploracion( int numHabitacion, int maxHabitacion, int zombies) {
+        panelExploracion.actualizarDatosHabitacion(numHabitacion, maxHabitacion, zombies);
     }
 
     private void configurarVentana() {
