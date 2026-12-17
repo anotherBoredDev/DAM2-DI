@@ -29,6 +29,8 @@ public class PanelExploracion extends JPanel {
         add(crearPanelEstadisticas(), BorderLayout.WEST);
         add(crearPanelHabitacionYAcciones(), BorderLayout.EAST);
         add(crearPanelOpciones(), BorderLayout.SOUTH);
+
+        conectarEventos(acciones);
     }
 
     private JPanel crearPanelEstadisticas() {
@@ -140,6 +142,14 @@ public class PanelExploracion extends JPanel {
         gbc.fill = GridBagConstraints.VERTICAL;
         panel.add(Box.createVerticalGlue(), gbc);
 
+    }
+
+    private void conectarEventos(AccionesExploracion acciones) {
+        btnLuchar.addActionListener(e -> acciones.luchar());
+        btnCurar.addActionListener(e -> acciones.curarse());
+        btnBuscar.addActionListener(e -> acciones.buscar());
+        btnAvanzar.addActionListener(e -> acciones.avanzar());
+        btnGuardar.addActionListener(e -> acciones.guardar());
     }
 
     private JTextField crearCampoEstadistica(String texto) {
