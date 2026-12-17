@@ -52,6 +52,10 @@ public class Superviviente extends Personaje {
         cantidadProtecciones += 1;
     }
 
+    public boolean getTieneBotiquin() {
+        return tieneBotiquin;
+    }
+
     public int getCantidadArmas() {
         return cantidadArmas;
     }
