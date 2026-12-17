@@ -143,7 +143,7 @@ public class PanelExploracion extends JPanel {
     }
 
     private JTextField crearCampoEstadistica(String texto) {
-        JTextField tf = new JTextField(texto, 2);
+        JTextField tf = new JTextField(texto, 3);
         tf.setEditable(false);
         tf.setHorizontalAlignment(JTextField.CENTER);
         return tf;
