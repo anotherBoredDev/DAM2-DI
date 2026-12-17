@@ -123,12 +123,20 @@ public class GestorJuego {
         return superviviente;
     }
 
+    public int getCantidadHabitaciones() {
+        return habitaciones.length;
+    }
+
     private Habitacion getHabitacionActual() {
         return habitaciones[habitacionActualIndex];
     }
 
     public int getHabitacionActualIndex() {
         return habitacionActualIndex;
+    }
+
+    public int getIntentosBusquedaEnHabitacionActual() {
+        return getHabitacionActual().getIntentosBusqueda();
     }
 
     public List<Zombie> getZombiesEnHabitacionActual() {
@@ -139,7 +147,4 @@ public class GestorJuego {
         return getZombiesEnHabitacionActual().size();
     }
 
-    public int getIntentosBusquedaEnHabitacionActual() {
-        return getHabitacionActual().getIntentosBusqueda();
-    }
 }
