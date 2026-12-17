@@ -22,7 +22,7 @@ public class PanelExploracion extends JPanel {
 
     private JButton btnGuardar;
 
-    public PanelExploracion() {
+    public PanelExploracion(AccionesExploracion acciones) {
         setLayout(new BorderLayout(15, 15));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 

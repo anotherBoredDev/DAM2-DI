@@ -13,12 +13,12 @@ public class VentanaPrincipal extends JFrame {
     private PanelMenuPrincipal panelMenu;
     private PanelExploracion panelExploracion;
 
-    public VentanaPrincipal(AccionesMenu accionesMenu) {
+    public VentanaPrincipal(AccionesMenu accionesMenu, AccionesExploracion accionesExploracion) {
         cardLayout = new CardLayout();
         contenedorPantallas = new JPanel(cardLayout);
 
         panelMenu = new PanelMenuPrincipal(accionesMenu);
-        panelExploracion = new PanelExploracion();
+        panelExploracion = new PanelExploracion(accionesExploracion);
 
         contenedorPantallas.add(panelMenu, "MENU");
         contenedorPantallas.add(panelExploracion, EstadoJuego.EXPLORACION.name());
