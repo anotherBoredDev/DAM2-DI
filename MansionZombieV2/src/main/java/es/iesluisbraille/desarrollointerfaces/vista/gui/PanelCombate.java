@@ -1,7 +1,11 @@
 package es.iesluisbraille.desarrollointerfaces.vista.gui;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.net.URL;
 
 public class PanelCombate extends JPanel {
     private JTextField txtPuntosVida;
@@ -12,6 +16,8 @@ public class PanelCombate extends JPanel {
 
     private JButton btnLuchar;
     private JButton btnTerminar;
+    private JLabel lblVictoria;
+    private JLabel lblDerrota;
 
     public PanelCombate(AccionesCombate acciones) {
         setLayout(new BorderLayout(15, 15));
@@ -98,18 +104,27 @@ public class PanelCombate extends JPanel {
         btnLuchar.setPreferredSize(new Dimension(150, btnLuchar.getPreferredSize().height));
         panel.add(btnLuchar, gbc);
 
+        gbc.gridy++;
         btnTerminar = new JButton("Terminar");
         btnTerminar.setVisible(false);
-        gbc.gridy++;
         panel.add(btnTerminar, gbc);
 
-        gbc.insets = new Insets(0, 0, 0, 0);
+        // Espacio intermedio
         gbc.gridy++;
-        gbc.gridwidth = 2;
-        gbc.weightx = 0;
         gbc.weighty = 1.0;
         gbc.fill = GridBagConstraints.VERTICAL;
         panel.add(Box.createVerticalGlue(), gbc);
+
+        gbc.gridy++;
+        gbc.weighty = 0.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        lblVictoria = new JLabel(cargarImagen("/images/trophy.png", 150, 150));
+        lblVictoria.setVisible(false);
+        panel.add(lblVictoria, gbc);
+
+        lblDerrota = new JLabel(cargarImagen("/images/skull.png", 150, 150));
+        lblDerrota.setVisible(false);
+        panel.add(lblDerrota);
 
         return panel;
     }
@@ -124,6 +139,22 @@ public class PanelCombate extends JPanel {
         tf.setEditable(false);
         tf.setHorizontalAlignment(JTextField.CENTER);
         return tf;
+    }
+
+    private ImageIcon cargarImagen(String ruta, int ancho, int alto) {
+        URL recurso = getClass().getResource(ruta);
+        if (recurso == null) {
+            System.err.println("No se ha podido localizar el recurso");
+            return null;
+        }
+        try {
+            BufferedImage original = ImageIO.read(recurso);
+            Image escalada = original.getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
+            return new ImageIcon(escalada);
+        } catch (IOException e) {
+            System.err.println("Error al leer la imagen: " + e.getLocalizedMessage());
+            return null;
+        }
     }
 
     public void actualizarEstado(int vida, int ataque, int zombieVida, int zombieAtaque) {
@@ -141,5 +172,10 @@ public class PanelCombate extends JPanel {
     public void mostrarInterfazFinCombate(boolean victoria) {
         btnLuchar.setEnabled(false);
         btnTerminar.setVisible(true);
+        if (victoria) {
+            lblVictoria.setVisible(true);
+        } else {
+            lblDerrota.setVisible(true);
+        }
     }
 }
