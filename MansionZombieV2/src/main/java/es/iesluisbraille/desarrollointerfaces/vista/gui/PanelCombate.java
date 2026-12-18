@@ -12,7 +12,7 @@ public class PanelCombate extends JPanel {
 
     private JButton btnLuchar;
 
-    public PanelCombate() {
+    public PanelCombate(AccionesCombate acciones) {
         setLayout(new BorderLayout(15, 15));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
@@ -108,5 +108,9 @@ public class PanelCombate extends JPanel {
         tf.setEditable(false);
         tf.setHorizontalAlignment(JTextField.CENTER);
         return tf;
+    }
+
+    private void conectarEventos(AccionesCombate acciones) {
+        btnLuchar.addActionListener(e -> acciones.atacar());
     }
 }
