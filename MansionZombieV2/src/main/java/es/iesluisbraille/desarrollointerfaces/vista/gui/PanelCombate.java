@@ -16,8 +16,9 @@ public class PanelCombate extends JPanel {
 
     private JButton btnLuchar;
     private JButton btnTerminar;
-    private JLabel lblVictoria;
-    private JLabel lblDerrota;
+    private JLabel lblResultado;
+    private ImageIcon iconoTrofeo;
+    private ImageIcon iconoCalavera;
 
     public PanelCombate(AccionesCombate acciones) {
         setLayout(new BorderLayout(15, 15));
@@ -118,13 +119,13 @@ public class PanelCombate extends JPanel {
         gbc.gridy++;
         gbc.weighty = 0.0;
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        lblVictoria = new JLabel(cargarImagen("/images/trophy.png", 150, 150));
-        lblVictoria.setVisible(false);
-        panel.add(lblVictoria, gbc);
+        gbc.anchor = GridBagConstraints.SOUTH;
+        lblResultado = new JLabel();
+        lblResultado.setVisible(false);
+        panel.add(lblResultado, gbc);
 
-        lblDerrota = new JLabel(cargarImagen("/images/skull.png", 150, 150));
-        lblDerrota.setVisible(false);
-        panel.add(lblDerrota);
+        iconoTrofeo = cargarImagen("/images/trophy.png", 150, 150);
+        iconoCalavera = cargarImagen("/images/skull.png", 150, 150);
 
         return panel;
     }
@@ -173,9 +174,10 @@ public class PanelCombate extends JPanel {
         btnLuchar.setEnabled(false);
         btnTerminar.setVisible(true);
         if (victoria) {
-            lblVictoria.setVisible(true);
+            lblResultado.setIcon(iconoTrofeo);
         } else {
-            lblDerrota.setVisible(true);
+            lblResultado.setIcon(iconoCalavera);
         }
+        lblResultado.setVisible(true);
     }
 }
