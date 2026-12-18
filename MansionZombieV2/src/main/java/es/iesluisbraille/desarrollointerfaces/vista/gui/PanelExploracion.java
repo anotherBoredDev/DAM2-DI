@@ -158,15 +158,14 @@ public class PanelExploracion extends JPanel {
         panel.add(Box.createVerticalGlue(), gbc);
 
     }
-
-
+    
     public void actualizarBotones(EstadoJuego estado) {
         if (estado == EstadoJuego.COMBATE) {
             btnLuchar.setEnabled(true);
             btnCurar.setEnabled(false);
             btnBuscar.setEnabled(false);
             btnAvanzar.setEnabled(false);
-        } else if (estado == EstadoJuego.EXPLORACION){
+        } else if (estado == EstadoJuego.EXPLORACION) {
             btnLuchar.setEnabled(false);
             btnCurar.setEnabled(true);
             btnBuscar.setEnabled(true);
@@ -182,7 +181,7 @@ public class PanelExploracion extends JPanel {
         txtIntentosBusqueda.setText(String.valueOf(busquedas));
     }
 
-    public void actualizarDatosHabitacion( int numHabitacion, int maxHabitacion, int zombies) {
+    public void actualizarDatosHabitacion(int numHabitacion, int maxHabitacion, int zombies) {
         txtNumHabitacion.setText(numHabitacion + "/" + maxHabitacion);
         txtCantZombies.setText(String.valueOf(zombies));
     }

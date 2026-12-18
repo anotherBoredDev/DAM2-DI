@@ -2,7 +2,6 @@ package es.iesluisbraille.desarrollointerfaces.controlador;
 
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
-import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesExploracion;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesMenu;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.VentanaPrincipal;
 
