@@ -8,8 +8,9 @@ public class PanelCombate extends JPanel {
     private JTextField txtPuntosAtaque;
     private JTextField txtZombieVida;
     private JTextField txtZombieAtaque;
-
     private JTextArea txaReporteCombate;
+
+    private JButton btnLuchar;
 
     public PanelCombate() {
         setLayout(new BorderLayout(15, 15));
@@ -82,7 +83,22 @@ public class PanelCombate extends JPanel {
     }
 
     private JPanel crearPanelBotones() {
-        JPanel panel = new JPanel();
+        JPanel panel = new JPanel(new GridBagLayout());
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+
+        btnLuchar = new JButton("Luchar");
+        btnLuchar.setPreferredSize(new Dimension(150, btnLuchar.getPreferredSize().height));
+        panel.add(btnLuchar, gbc);
+
+        gbc.gridy = 1;
+        gbc.gridwidth = 2;
+        gbc.weightx = 0;
+        gbc.weighty = 1.0;
+        gbc.fill = GridBagConstraints.VERTICAL;
+        panel.add(Box.createVerticalGlue(), gbc);
 
         return panel;
     }
