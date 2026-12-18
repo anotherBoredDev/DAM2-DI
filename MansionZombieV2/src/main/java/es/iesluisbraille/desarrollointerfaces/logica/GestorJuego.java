@@ -24,9 +24,9 @@ public class GestorJuego {
 
     public void actualizarEstado() {
         if (superviviente.getVida() <= 0) {
-            estado = EstadoJuego.PERDIDO;
+            estado = EstadoJuego.DERROTA;
         } else if (habitacionActualIndex >= habitaciones.length) {
-            estado = EstadoJuego.GANADO;
+            estado = EstadoJuego.VICTORIA;
         } else if (!getZombiesEnHabitacionActual().isEmpty()) {
             estado = EstadoJuego.COMBATE;
         } else {

@@ -28,7 +28,7 @@ public class PartidaConsola {
 
         gestorJuego.iniciarJuego(dificultad);
 
-        while (gestorJuego.getEstado() != EstadoJuego.GANADO && gestorJuego.getEstado() != EstadoJuego.PERDIDO) {
+        while (gestorJuego.getEstado() != EstadoJuego.VICTORIA && gestorJuego.getEstado() != EstadoJuego.DERROTA) {
             mostrarMenuAcciones();
             int accion = lectorConsola.leerEntero("Acción");
             procesarAccion(accion);
@@ -52,9 +52,9 @@ public class PartidaConsola {
 
     private void mostrarMenuFinal() {
         imprimirSeparador();
-        if (gestorJuego.getEstado() == EstadoJuego.GANADO) {
-            System.out.println("¡¡¡HAS ESCAPADO DE LA MANSIÓN ZOMBIE HAS GANADO!!!");
-        } else if (gestorJuego.getEstado() == EstadoJuego.PERDIDO) {
+        if (gestorJuego.getEstado() == EstadoJuego.VICTORIA) {
+            System.out.println("¡¡¡HAS ESCAPADO DE LA MANSIÓN ZOMBIE HAS VICTORIA!!!");
+        } else if (gestorJuego.getEstado() == EstadoJuego.DERROTA) {
             System.out.println("TUS PUNTOS DE VIDA HAN LLEGADO A 0");
             System.out.println("¡HAS PERDIDO!");
         }

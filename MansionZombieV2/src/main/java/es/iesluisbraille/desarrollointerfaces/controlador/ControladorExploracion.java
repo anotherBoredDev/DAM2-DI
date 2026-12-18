@@ -62,7 +62,7 @@ public class ControladorExploracion implements AccionesExploracion {
 
     public void comprobarFinDelJuego() {
         EstadoJuego estado = gestorJuego.getEstado();
-        if (estado == EstadoJuego.GANADO) {
+        if (estado == EstadoJuego.VICTORIA) {
             String mensaje = """
                     Abres la ultima puerta y...
                     ¡Enhorabuena, has escapado de la
@@ -71,7 +71,7 @@ public class ControladorExploracion implements AccionesExploracion {
             JOptionPane.showMessageDialog(panel, mensaje, "Mansion Zombie - Fin de partida", JOptionPane.INFORMATION_MESSAGE);
             dialogo.dispose();
             // TODO: Registrar partida
-        } else if (estado == EstadoJuego.PERDIDO) {
+        } else if (estado == EstadoJuego.DERROTA) {
             String mensaje = """
                     Has muerto... Ahora eres
                     parte de la mansión.
