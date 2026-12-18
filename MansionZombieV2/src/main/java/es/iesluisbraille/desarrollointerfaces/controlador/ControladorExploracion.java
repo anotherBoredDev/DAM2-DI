@@ -1,6 +1,7 @@
 package es.iesluisbraille.desarrollointerfaces.controlador;
 
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Superviviente;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
@@ -59,11 +60,34 @@ public class ControladorExploracion implements AccionesExploracion {
         );
     }
 
+    public void comprobarFinDelJuego() {
+        EstadoJuego estado = gestorJuego.getEstado();
+        if (estado == EstadoJuego.GANADO) {
+            String mensaje = """
+                    Abres la ultima puerta y...
+                    ¡Enhorabuena, has escapado de la
+                    mansión zombie!
+                    """.stripIndent();
+            JOptionPane.showMessageDialog(panel, mensaje, "Mansion Zombie - Fin de partida", JOptionPane.INFORMATION_MESSAGE);
+            dialogo.dispose();
+            // TODO: Registrar partida
+        } else if (estado == EstadoJuego.PERDIDO) {
+            String mensaje = """
+                    Has muerto... Ahora eres
+                    parte de la mansión.
+                    """.stripIndent();
+            JOptionPane.showMessageDialog(panel, mensaje, "Mansion Zombie - Fin de partida", JOptionPane.INFORMATION_MESSAGE);
+            dialogo.dispose();
+            // TODO: Registrar partida
+        }
+    }
+
     @Override
     public void luchar() {
         ControladorCombate controlador = new ControladorCombate(gestorJuego);
         controlador.iniciar(dialogo);
         actualizarDatos();
+        comprobarFinDelJuego();
     }
 
     @Override
@@ -129,6 +153,7 @@ public class ControladorExploracion implements AccionesExploracion {
     @Override
     public void avanzar() {
         gestorJuego.avanzarSiguienteHabitacion();
+        comprobarFinDelJuego();
         actualizarDatos();
     }
 
