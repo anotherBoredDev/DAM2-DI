@@ -11,6 +11,7 @@ public class PanelCombate extends JPanel {
     private JTextArea txaReporteCombate;
 
     private JButton btnLuchar;
+    private JButton btnTerminar;
 
     public PanelCombate(AccionesCombate acciones) {
         setLayout(new BorderLayout(15, 15));
@@ -88,6 +89,8 @@ public class PanelCombate extends JPanel {
         JPanel panel = new JPanel(new GridBagLayout());
 
         GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(0, 0, 10, 0);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.gridx = 0;
         gbc.gridy = 0;
 
@@ -95,7 +98,12 @@ public class PanelCombate extends JPanel {
         btnLuchar.setPreferredSize(new Dimension(150, btnLuchar.getPreferredSize().height));
         panel.add(btnLuchar, gbc);
 
-        gbc.gridy = 1;
+        btnTerminar = new JButton("Terminar");
+        gbc.gridy++;
+        panel.add(btnTerminar, gbc);
+
+        gbc.insets = new Insets(0, 0, 0, 0);
+        gbc.gridy++;
         gbc.gridwidth = 2;
         gbc.weightx = 0;
         gbc.weighty = 1.0;
