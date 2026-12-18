@@ -1,0 +1,81 @@
+package es.iesluisbraille.desarrollointerfaces.controlador;
+
+import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Superviviente;
+import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesExploracion;
+import es.iesluisbraille.desarrollointerfaces.vista.gui.PanelExploracion;
+
+import javax.swing.*;
+import java.awt.*;
+
+public class ControladorExploracion implements AccionesExploracion {
+    private GestorJuego gestorJuego;
+    private PanelExploracion panel;
+    private JDialog dialogo;
+
+    public ControladorExploracion(GestorJuego gestorJuego) {
+        this.gestorJuego = gestorJuego;
+    }
+
+    public void iniciar(JFrame padre) {
+        panel = new PanelExploracion(this);
+        actualizarDatos();
+
+        configurarVentana(padre);
+        dialogo.setVisible(true);
+    }
+
+    public void configurarVentana(JFrame padre) {
+        dialogo = new JDialog(padre, "Mansion Zombie - Exploración", true);
+        dialogo.setLayout(new BorderLayout());
+        dialogo.add(panel, BorderLayout.CENTER);
+        dialogo.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+
+        dialogo.pack();
+        dialogo.setSize(padre.getWidth(), padre.getHeight());
+        dialogo.setLocation(new Point(padre.getX() + 20, padre.getY() + 20));
+    }
+
+    public void actualizarDatos() {
+        Superviviente superviviente = gestorJuego.getSuperviviente();
+
+        panel.actualizarBotones(gestorJuego.getEstado());
+        panel.actualizarEstadisticasSuperviviente(
+                superviviente.getVida(),
+                superviviente.getCantidadProtecciones(),
+                superviviente.getCantidadArmas(),
+                superviviente.getTieneBotiquin(),
+                gestorJuego.getIntentosBusquedaEnHabitacionActual()
+        );
+        panel.actualizarDatosHabitacion(
+                gestorJuego.getHabitacionActualIndex(),
+                gestorJuego.getCantidadHabitaciones(),
+                gestorJuego.getCantidadZombiesEnHabitacionActual()
+        );
+    }
+
+    @Override
+    public void luchar() {
+        // TODO: Implementar método de luchar. Abrir panel de combate
+    }
+
+    @Override
+    public void curarse() {
+        // TODO: Llamar a gameManager para intentar curar al superviviente
+    }
+
+    @Override
+    public void buscar() {
+        // TODO: Llamar a gameManager para ejecutar una búsqueda
+    }
+
+    @Override
+    public void avanzar() {
+        // TODO: Llamar a gameManager para avanzar de habitación
+    }
+
+    @Override
+    public void guardar() {
+        // TODO: Implementar guardado de partida
+    }
+}
