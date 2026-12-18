@@ -12,9 +12,9 @@ import javax.swing.*;
 import java.awt.*;
 
 public class ControladorCombate implements AccionesCombate {
-    private GestorJuego gestorJuego;
-    private Superviviente superviviente;
-    private Zombie zombieEnemigo;
+    private final GestorJuego gestorJuego;
+    private final Superviviente superviviente;
+    private final Zombie zombieEnemigo;
     private int ronda;
 
     private PanelCombate panel;

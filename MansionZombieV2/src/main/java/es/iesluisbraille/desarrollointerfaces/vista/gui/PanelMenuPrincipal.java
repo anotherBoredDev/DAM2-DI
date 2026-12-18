@@ -6,10 +6,10 @@ import javax.swing.*;
 import java.awt.*;
 
 public class PanelMenuPrincipal extends JPanel {
-    private JComboBox<Dificultad> comboDificultad;
-    private JButton btnJugar;
-    private JButton btnCargarPartida;
-    private JButton btnHistorico;
+    private final JComboBox<Dificultad> comboDificultad;
+    private final JButton btnJugar;
+    private final JButton btnCargarPartida;
+    private final JButton btnHistorico;
 
     public PanelMenuPrincipal(AccionesMenu accionesMenu) {
         setLayout(new GridBagLayout());

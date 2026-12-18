@@ -5,7 +5,7 @@ import java.awt.*;
 
 public class VentanaPrincipal extends JFrame {
     private final JPanel contenedorPantallas;
-    private PanelMenuPrincipal panelMenu;
+    private final PanelMenuPrincipal panelMenu;
 
     public VentanaPrincipal(AccionesMenu accionesMenu) {
         contenedorPantallas = new JPanel(new BorderLayout());

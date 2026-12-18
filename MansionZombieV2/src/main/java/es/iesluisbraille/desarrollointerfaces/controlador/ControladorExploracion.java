@@ -9,12 +9,11 @@ import es.iesluisbraille.desarrollointerfaces.vista.gui.PanelExploracion;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
 public class ControladorExploracion implements AccionesExploracion {
-    private GestorJuego gestorJuego;
+    private final GestorJuego gestorJuego;
     private PanelExploracion panel;
     private JDialog dialogo;
 
@@ -110,7 +109,6 @@ public class ControladorExploracion implements AccionesExploracion {
 
             return mensaje + "\n" + ubicaciones[Dado.tirarDado(ubicaciones.length - 1)] + ".";
         };
-
 
         String mensaje = switch (resultado) {
             case RUIDO_SIN_CONSECUENCIAS -> mensajeRuido.apply(0);
