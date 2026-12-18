@@ -17,7 +17,7 @@ public class ControladorExploracion implements AccionesExploracion {
         this.gestorJuego = gestorJuego;
     }
 
-    public void iniciar(JFrame padre) {
+    public void iniciar(Window padre) {
         panel = new PanelExploracion(this);
         actualizarDatos();
 
@@ -25,8 +25,8 @@ public class ControladorExploracion implements AccionesExploracion {
         dialogo.setVisible(true);
     }
 
-    public void configurarVentana(JFrame padre) {
-        dialogo = new JDialog(padre, "Mansion Zombie - Exploración", true);
+    public void configurarVentana(Window padre) {
+        dialogo = new JDialog(padre, "Mansion Zombie - Exploración", Dialog.ModalityType.APPLICATION_MODAL);
         dialogo.setLayout(new BorderLayout());
         dialogo.add(panel, BorderLayout.CENTER);
         dialogo.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
@@ -56,7 +56,8 @@ public class ControladorExploracion implements AccionesExploracion {
 
     @Override
     public void luchar() {
-        // TODO: Implementar método de luchar. Abrir panel de combate
+        ControladorCombate controlador = new ControladorCombate(gestorJuego);
+        controlador.iniciar(dialogo);
     }
 
     @Override
