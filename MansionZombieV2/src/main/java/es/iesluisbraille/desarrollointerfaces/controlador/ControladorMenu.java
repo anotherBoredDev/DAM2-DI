@@ -7,8 +7,8 @@ import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesMenu;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.VentanaPrincipal;
 
 public class ControladorMenu implements AccionesMenu {
-    private GestorJuego gestorJuego;
-    private VentanaPrincipal vista;
+    private final GestorJuego gestorJuego;
+    private final VentanaPrincipal vista;
 
     public ControladorMenu(GestorJuego gestorJuego) {
         this.gestorJuego = gestorJuego;
