@@ -18,6 +18,8 @@ public class PanelCombate extends JPanel {
 
         add(crearPanelEstado(), BorderLayout.WEST);
         add(crearPanelBotones(), BorderLayout.EAST);
+
+        conectarEventos(acciones);
     }
 
     private JPanel crearPanelEstado() {
@@ -103,6 +105,10 @@ public class PanelCombate extends JPanel {
         return panel;
     }
 
+    private void conectarEventos(AccionesCombate acciones) {
+        btnLuchar.addActionListener(e -> acciones.atacar());
+    }
+
     private JTextField crearCampoEstadistica(String texto) {
         JTextField tf = new JTextField(texto, 3);
         tf.setEditable(false);
@@ -110,7 +116,15 @@ public class PanelCombate extends JPanel {
         return tf;
     }
 
-    private void conectarEventos(AccionesCombate acciones) {
-        btnLuchar.addActionListener(e -> acciones.atacar());
+    public void actualizarEstado(int vida, int ataque, int zombieVida, int zombieAtaque) {
+        txtPuntosVida.setText(String.valueOf(vida));
+        txtPuntosAtaque.setText(String.valueOf(ataque));
+        txtZombieVida.setText(String.valueOf(zombieVida));
+        txtZombieAtaque.setText(String.valueOf(zombieAtaque));
+    }
+
+    public void mostrarMensaje(String mensaje) {
+        txaReporteCombate.append(mensaje);
+        txaReporteCombate.append("\n");
     }
 }

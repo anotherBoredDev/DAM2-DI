@@ -1,6 +1,10 @@
 package es.iesluisbraille.desarrollointerfaces.controlador;
 
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Superviviente;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ReporteAtaque;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesCombate;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.PanelCombate;
 
@@ -9,15 +13,23 @@ import java.awt.*;
 
 public class ControladorCombate implements AccionesCombate {
     private GestorJuego gestorJuego;
+    private Superviviente superviviente;
+    private Zombie zombieEnemigo;
+    private int ronda;
+
     private PanelCombate panel;
     private JDialog dialogo;
 
     public ControladorCombate(GestorJuego gestorJuego) {
         this.gestorJuego = gestorJuego;
+        this.superviviente = gestorJuego.getSuperviviente();
+        this.zombieEnemigo = gestorJuego.getZombiesEnHabitacionActual().getFirst();
+        this.ronda = 0;
     }
 
     public void iniciar(Window padre) {
         panel = new PanelCombate(this);
+        actualizarDatos();
 
         configurarVentana(padre);
         dialogo.setVisible(true);
@@ -34,8 +46,26 @@ public class ControladorCombate implements AccionesCombate {
         dialogo.setLocation(new Point(padre.getX() + 20, padre.getY() + 20));
     }
 
+    private void actualizarDatos() {
+        panel.actualizarEstado(superviviente.getVida(), superviviente.getFuerza(), zombieEnemigo.getVida(), zombieEnemigo.getFuerza());
+    }
+
+    private void mostrarReporteAtaque(ReporteAtaque reporte) {
+        StringBuilder mensaje = new StringBuilder();
+        mensaje.append(String.format(">>>> RONDA %d:%n", ronda));
+        mensaje.append(String.format("> El superviviente ataca con %d de daño.%n", reporte.danioSuperviviente()));
+        if (!reporte.enemigoDerrotado()) {
+            mensaje.append(String.format("> El zombie ataca con valor %d.%n", reporte.danioEnemigo()));
+        }
+        panel.mostrarMensaje(mensaje.toString());
+    }
+
     @Override
     public void atacar() {
-
+        ReporteAtaque reporte = gestorJuego.ejecutarTurnoAtaque();
+        EstadoJuego estado = gestorJuego.getEstado();
+        ronda++;
+        actualizarDatos();
+        mostrarReporteAtaque(reporte);
     }
 }
