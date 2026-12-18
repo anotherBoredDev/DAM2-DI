@@ -2,11 +2,16 @@ package es.iesluisbraille.desarrollointerfaces.controlador;
 
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Superviviente;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
+import es.iesluisbraille.desarrollointerfaces.util.Dado;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesExploracion;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.PanelExploracion;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.IntFunction;
 
 public class ControladorExploracion implements AccionesExploracion {
     private GestorJuego gestorJuego;
@@ -64,17 +69,69 @@ public class ControladorExploracion implements AccionesExploracion {
 
     @Override
     public void curarse() {
-        // TODO: Llamar a gameManager para intentar curar al superviviente
+        gestorJuego.intentarCurarSuperviviente();
+        actualizarDatos();
     }
 
     @Override
     public void buscar() {
-        // TODO: Llamar a gameManager para ejecutar una búsqueda
+        ResultadoBusqueda resultado = gestorJuego.buscarHabitacion();
+
+        IntFunction<String> mensajeRuido = (numZombies) -> {
+            StringBuilder mensaje = new StringBuilder("¡Has hecho ruido! ");
+
+            if (numZombies == 0) {
+                mensaje.append("Parece que no te ha escuchado nadie... Por ahora.");
+                return mensaje.toString();
+            }
+
+            String[] mensajesAparicion = {
+                    "acercándose a darte un abrazo",
+                    "aparecer de la nada",
+                    "salir de una caja",
+                    "incorporándose",
+                    "emerger de entre las sombras",
+                    "caer del techo",
+                    "entrando a la habitación",
+            };
+
+            mensaje.append(String.format("Ves a %d %s%n", numZombies, numZombies == 1 ? "zombie" : "zombies"));
+            mensaje.append(mensajesAparicion[Dado.tirarDado(mensajesAparicion.length - 1)]).append(".");
+            return mensaje.toString();
+        };
+
+        Function<String, String> mensajeObjeto = (mensaje) -> {
+            String[] ubicaciones = {
+                    "en el suelo",
+                    "dentro de una caja",
+                    "al rebuscar en la habitación",
+                    "entre los restos de un zombie",
+            };
+
+            return mensaje + "\n" + ubicaciones[Dado.tirarDado(ubicaciones.length - 1)] + ".";
+        };
+
+
+        String mensaje = switch (resultado) {
+            case RUIDO_SIN_CONSECUENCIAS -> mensajeRuido.apply(0);
+            case RUIDO_UN_ZOMBIE -> mensajeRuido.apply(1);
+            case RUIDO_DOS_ZOMBIES -> mensajeRuido.apply(2);
+            case BOTIQUIN_CONSEGUIDO -> mensajeObjeto.apply("Encuentras un botiquín");
+            case BOTIQUIN_NO_CONSEGUIDO -> "Encuentras un botiquín pero no puedes cargar con más";
+            case PROTECCION_CONSEGUIDA -> mensajeObjeto.apply("Encuentras una protección");
+            case ARMA_CONSEGUIDA -> mensajeObjeto.apply("Encuentras un arma");
+            case SIN_INTENTOS -> "Estás cansado, no tienes fuerzas para buscar más en la habitación";
+        };
+
+        JOptionPane.showMessageDialog(panel, mensaje, "Mansion Zombie - Resultado búsqueda", JOptionPane.INFORMATION_MESSAGE);
+
+        actualizarDatos();
     }
 
     @Override
     public void avanzar() {
-        // TODO: Llamar a gameManager para avanzar de habitación
+        gestorJuego.avanzarSiguienteHabitacion();
+        actualizarDatos();
     }
 
     @Override
