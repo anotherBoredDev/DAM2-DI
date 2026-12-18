@@ -117,6 +117,21 @@ public class PanelExploracion extends JPanel {
         return panel;
     }
 
+    private void conectarEventos(AccionesExploracion acciones) {
+        btnLuchar.addActionListener(e -> acciones.luchar());
+        btnCurar.addActionListener(e -> acciones.curarse());
+        btnBuscar.addActionListener(e -> acciones.buscar());
+        btnAvanzar.addActionListener(e -> acciones.avanzar());
+        btnGuardar.addActionListener(e -> acciones.guardar());
+    }
+
+    private JTextField crearCampoEstadistica(String texto) {
+        JTextField tf = new JTextField(texto, 3);
+        tf.setEditable(false);
+        tf.setHorizontalAlignment(JTextField.CENTER);
+        return tf;
+    }
+
     private void crearEstadisticas(String[] etiquetas, JTextField[] campos, JPanel panel, GridBagConstraints gbc) {
         for (int i = 0; i < etiquetas.length; i++) {
             JLabel label = new JLabel(etiquetas[i]);
@@ -144,20 +159,6 @@ public class PanelExploracion extends JPanel {
 
     }
 
-    private void conectarEventos(AccionesExploracion acciones) {
-        btnLuchar.addActionListener(e -> acciones.luchar());
-        btnCurar.addActionListener(e -> acciones.curarse());
-        btnBuscar.addActionListener(e -> acciones.buscar());
-        btnAvanzar.addActionListener(e -> acciones.avanzar());
-        btnGuardar.addActionListener(e -> acciones.guardar());
-    }
-
-    private JTextField crearCampoEstadistica(String texto) {
-        JTextField tf = new JTextField(texto, 3);
-        tf.setEditable(false);
-        tf.setHorizontalAlignment(JTextField.CENTER);
-        return tf;
-    }
 
     public void actualizarBotones(EstadoJuego estado) {
         if (estado == EstadoJuego.COMBATE) {
