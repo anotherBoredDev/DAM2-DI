@@ -37,7 +37,7 @@ public class PanelExploracion extends JPanel {
         JPanel panel = new JPanel(new GridBagLayout());
 
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(0, 0, 20, 20);
+        gbc.insets = new Insets(0, 0, 20, 10);
         gbc.fill = GridBagConstraints.NONE;
 
         // Elementos Panel Estadísticas Jugador
@@ -65,7 +65,7 @@ public class PanelExploracion extends JPanel {
         JPanel panel = new JPanel(new GridBagLayout());
 
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(0, 20, 20, 0);
+        gbc.insets = new Insets(0, 10, 20, 0);
         gbc.fill = GridBagConstraints.NONE;
 
         String[] etiquetasHabitacion = {
