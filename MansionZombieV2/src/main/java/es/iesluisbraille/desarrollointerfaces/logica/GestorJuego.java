@@ -128,7 +128,7 @@ public class GestorJuego {
     }
 
     private Habitacion getHabitacionActual() {
-        return habitaciones[habitacionActualIndex];
+        return habitaciones[Math.min(habitacionActualIndex, habitaciones.length - 1)];
     }
 
     public int getHabitacionActualIndex() {
