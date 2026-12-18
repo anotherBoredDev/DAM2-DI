@@ -55,7 +55,7 @@ public class ControladorCombate implements AccionesCombate {
         mensaje.append(String.format(">>>> RONDA %d:%n", ronda));
         mensaje.append(String.format("> El superviviente ataca con %d de daño.%n", reporte.danioSuperviviente()));
         if (!reporte.enemigoDerrotado()) {
-            mensaje.append(String.format("> El zombie ataca con valor %d.%n", reporte.danioEnemigo()));
+            mensaje.append(String.format("> El zombie ataca con %d de daño.%n", reporte.danioEnemigo()));
         }
         panel.mostrarMensaje(mensaje.toString());
     }
