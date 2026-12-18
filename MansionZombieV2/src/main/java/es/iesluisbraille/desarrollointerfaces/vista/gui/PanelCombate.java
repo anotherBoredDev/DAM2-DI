@@ -169,7 +169,7 @@ public class PanelCombate extends JPanel {
         txaReporteCombate.append("\n");
     }
 
-    public void mostrarInterfazFinCombate(boolean victoria) {
+    public void mostrarFinCombate(boolean victoria) {
         btnLuchar.setEnabled(false);
         btnTerminar.setVisible(true);
         if (victoria) {

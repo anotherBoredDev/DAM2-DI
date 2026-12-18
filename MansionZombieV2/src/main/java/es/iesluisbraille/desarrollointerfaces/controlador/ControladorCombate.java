@@ -70,7 +70,7 @@ public class ControladorCombate implements AccionesCombate {
         mostrarReporteAtaque(reporte);
 
         if (estado != EstadoJuego.COMBATE) {
-            panel.mostrarInterfazFinCombate(estado == EstadoJuego.EXPLORACION);
+            panel.mostrarFinCombate(estado == EstadoJuego.EXPLORACION);
         }
     }
 
