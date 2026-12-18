@@ -66,7 +66,7 @@ public class PanelCombate extends JPanel {
             }
         }
 
-        gbc.insets = new Insets(0, 0, 0, 0);
+        gbc.insets = new Insets(0, 0, 0, 10); // Margen de 10px a la derecha para que esté alineado
         gbc.gridx = 0;
         gbc.gridy++;
         gbc.gridwidth = 4;
