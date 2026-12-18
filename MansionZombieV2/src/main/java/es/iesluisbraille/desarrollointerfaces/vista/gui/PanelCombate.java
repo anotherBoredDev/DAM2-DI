@@ -99,6 +99,7 @@ public class PanelCombate extends JPanel {
         panel.add(btnLuchar, gbc);
 
         btnTerminar = new JButton("Terminar");
+        btnTerminar.setVisible(false);
         gbc.gridy++;
         panel.add(btnTerminar, gbc);
 
@@ -115,6 +116,7 @@ public class PanelCombate extends JPanel {
 
     private void conectarEventos(AccionesCombate acciones) {
         btnLuchar.addActionListener(e -> acciones.atacar());
+        btnTerminar.addActionListener(e -> acciones.terminar());
     }
 
     private JTextField crearCampoEstadistica(String texto) {
@@ -134,5 +136,10 @@ public class PanelCombate extends JPanel {
     public void mostrarMensaje(String mensaje) {
         txaReporteCombate.append(mensaje);
         txaReporteCombate.append("\n");
+    }
+
+    public void mostrarInterfazFinCombate(boolean victoria) {
+        btnLuchar.setEnabled(false);
+        btnTerminar.setVisible(true);
     }
 }

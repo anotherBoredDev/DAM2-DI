@@ -58,6 +58,7 @@ public class ControladorExploracion implements AccionesExploracion {
     public void luchar() {
         ControladorCombate controlador = new ControladorCombate(gestorJuego);
         controlador.iniciar(dialogo);
+        actualizarDatos();
     }
 
     @Override

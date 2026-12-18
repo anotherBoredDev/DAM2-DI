@@ -65,7 +65,17 @@ public class ControladorCombate implements AccionesCombate {
         ReporteAtaque reporte = gestorJuego.ejecutarTurnoAtaque();
         EstadoJuego estado = gestorJuego.getEstado();
         ronda++;
+
         actualizarDatos();
         mostrarReporteAtaque(reporte);
+
+        if (estado != EstadoJuego.COMBATE) {
+            panel.mostrarInterfazFinCombate(estado == EstadoJuego.EXPLORACION);
+        }
+    }
+
+    @Override
+    public void terminar() {
+        dialogo.dispose();
     }
 }
