@@ -38,14 +38,15 @@ public class ControladorExploracion implements AccionesExploracion {
 
     public void actualizarDatos() {
         Superviviente superviviente = gestorJuego.getSuperviviente();
+        int busquedasRestantes = gestorJuego.getIntentosBusquedaEnHabitacionActual();
 
-        panel.actualizarBotones(gestorJuego.getEstado());
+        panel.actualizarBotones(gestorJuego.getEstado(), superviviente.getTieneBotiquin(), busquedasRestantes > 0);
         panel.actualizarEstadisticasSuperviviente(
                 superviviente.getVida(),
                 superviviente.getCantidadProtecciones(),
                 superviviente.getCantidadArmas(),
                 superviviente.getTieneBotiquin(),
-                gestorJuego.getIntentosBusquedaEnHabitacionActual()
+                busquedasRestantes
         );
         panel.actualizarDatosHabitacion(
                 gestorJuego.getHabitacionActualIndex(),

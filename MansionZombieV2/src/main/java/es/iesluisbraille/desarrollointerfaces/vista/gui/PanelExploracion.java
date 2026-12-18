@@ -159,18 +159,11 @@ public class PanelExploracion extends JPanel {
 
     }
 
-    public void actualizarBotones(EstadoJuego estado) {
-        if (estado == EstadoJuego.COMBATE) {
-            btnLuchar.setEnabled(true);
-            btnCurar.setEnabled(false);
-            btnBuscar.setEnabled(false);
-            btnAvanzar.setEnabled(false);
-        } else if (estado == EstadoJuego.EXPLORACION) {
-            btnLuchar.setEnabled(false);
-            btnCurar.setEnabled(true);
-            btnBuscar.setEnabled(true);
-            btnAvanzar.setEnabled(true);
-        }
+    public void actualizarBotones(EstadoJuego estado, boolean curarseDisponible, boolean buscarDisponible) {
+        btnLuchar.setEnabled(estado == EstadoJuego.COMBATE);
+        btnCurar.setEnabled(estado == EstadoJuego.EXPLORACION && curarseDisponible);
+        btnBuscar.setEnabled(estado == EstadoJuego.EXPLORACION && buscarDisponible);
+        btnAvanzar.setEnabled(estado == EstadoJuego.EXPLORACION);
     }
 
     public void actualizarEstadisticasSuperviviente(int vida, int protecciones, int armas, boolean botiquin, int busquedas) {
