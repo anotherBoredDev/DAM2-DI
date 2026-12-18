@@ -4,6 +4,13 @@ import javax.swing.*;
 import java.awt.*;
 
 public class PanelCombate extends JPanel {
+    private JTextField txtPuntosVida;
+    private JTextField txtPuntosAtaque;
+    private JTextField txtZombieVida;
+    private JTextField txtZombieAtaque;
+
+    private JTextArea txaReporteCombate;
+
     public PanelCombate() {
         setLayout(new BorderLayout(15, 15));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -13,7 +20,63 @@ public class PanelCombate extends JPanel {
     }
 
     private JPanel crearPanelEstado() {
-        JPanel panel = new JPanel();
+        JPanel panel = new JPanel(new GridBagLayout());
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        Insets insetsPredeterminado = new Insets(0, 0, 20, 10);
+        gbc.insets = insetsPredeterminado;
+        gbc.fill = GridBagConstraints.NONE;
+
+        // Elementos Panel Estadísticas Jugador
+        String[] etiquetas = {
+                "Superviviente PV:",
+                "Superviviente ATK:",
+                "Zombie PV:",
+                "Zombie ATK:",
+        };
+
+        JTextField[] campos = {
+                txtPuntosVida = crearCampoEstadistica("0"),
+                txtPuntosAtaque = crearCampoEstadistica("0"),
+                txtZombieVida = crearCampoEstadistica("0"),
+                txtZombieAtaque = crearCampoEstadistica("No"),
+        };
+
+        // Construir elementos del panel
+        for (int i = 0; i < etiquetas.length / 2; i++) {
+            gbc.insets = insetsPredeterminado; // Reiniciar separación a la predeterminada al pasar a la siguiente fila
+            for (int j = 0; j < etiquetas.length / 2; j++) {
+                JLabel label = new JLabel(etiquetas[i * 2 + j]);
+                label.setFont(getFont().deriveFont(Font.BOLD));
+
+                gbc.gridy = i;
+
+                gbc.gridx = j * 2;
+                gbc.anchor = GridBagConstraints.WEST; // Pegar a la izquierda la columna de JLabel
+                gbc.weightx = 1.0; // Empujar a la derecha el espacio sobrante
+                panel.add(label, gbc);
+                gbc.insets = insetsPredeterminado;
+
+                gbc.gridx += 1;
+                gbc.anchor = GridBagConstraints.EAST; // Pegar a la derecha la columna de JTextField
+                gbc.weightx = 0.0;
+                panel.add(campos[i * 2 + j], gbc);
+                gbc.insets = new Insets(0, 10, 20, 10); // Añadir separación extra a la izquierda para el siguiente par de Label - Boton
+            }
+        }
+
+        gbc.insets = new Insets(0, 0, 0, 0);
+        gbc.gridx = 0;
+        gbc.gridy++;
+        gbc.gridwidth = 4;
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.SOUTH;
+        gbc.fill = GridBagConstraints.BOTH;
+
+        txaReporteCombate = new JTextArea();
+        txaReporteCombate.setEditable(false);
+
+        panel.add(txaReporteCombate, gbc);
 
         return panel;
     }
@@ -22,5 +85,12 @@ public class PanelCombate extends JPanel {
         JPanel panel = new JPanel();
 
         return panel;
+    }
+
+    private JTextField crearCampoEstadistica(String texto) {
+        JTextField tf = new JTextField(texto, 3);
+        tf.setEditable(false);
+        tf.setHorizontalAlignment(JTextField.CENTER);
+        return tf;
     }
 }
