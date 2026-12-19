@@ -4,11 +4,19 @@ import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
 public class Superviviente extends Personaje {
     private boolean tieneBotiquin = false;
-    private int cantidadArmas = 0;
-    private int cantidadProtecciones = 0;
+    private int cantidadArmas;
+    private int cantidadProtecciones;
+
+    public Superviviente(int vidaActual, int ataque, boolean tieneBotiquin, int cantidadArmas, int cantidadProtecciones) {
+        super("Superviviente", 20, ataque);
+        setVida(vidaActual);
+        this.tieneBotiquin = tieneBotiquin;
+        this.cantidadArmas = cantidadArmas;
+        this.cantidadProtecciones = cantidadProtecciones;
+    }
 
     public Superviviente() {
-        super("Superviviente", 20, 4); // Puntos de vida y fuerza base.
+        this(20, 4, false, 0, 0);
     }
 
     @Override
