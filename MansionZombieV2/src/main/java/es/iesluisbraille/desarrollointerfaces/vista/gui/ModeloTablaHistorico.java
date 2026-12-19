@@ -37,13 +37,13 @@ public class ModeloTablaHistorico extends AbstractTableModel {
     public Object getValueAt(int rowIndex, int columnIndex) {
         RegistroPartida fila = partidas.get(rowIndex);
         return switch (columnIndex) {
-            case 1 -> fila.resultado().toString();
-            case 2 -> fila.dificultad().toString();
-            case 3 -> fila.habitacion();
-            case 4 -> fila.vidaRestante();
-            case 5 -> fila.tieneBotiquin() ? "Sí" : "No";
-            case 6 -> fila.armas();
-            case 7 -> fila.protecciones();
+            case 0 -> fila.resultado().toString();
+            case 1 -> fila.dificultad().toString();
+            case 2 -> fila.habitacion();
+            case 3 -> fila.vidaRestante();
+            case 4 -> fila.tieneBotiquin() ? "Sí" : "No";
+            case 5 -> fila.armas();
+            case 6 -> fila.protecciones();
             default -> null;
         };
     }
