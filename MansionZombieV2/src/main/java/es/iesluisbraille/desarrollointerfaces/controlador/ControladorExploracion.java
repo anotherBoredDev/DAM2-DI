@@ -4,12 +4,14 @@ import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Superviviente;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoBusqueda;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoPartida;
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesExploracion;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.PanelExploracion;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
@@ -60,7 +62,7 @@ public class ControladorExploracion implements AccionesExploracion {
         );
     }
 
-    public void comprobarFinDelJuego() {
+    private void comprobarFinDelJuego() {
         EstadoJuego estado = gestorJuego.getEstado();
         if (estado == EstadoJuego.VICTORIA) {
             String mensaje = """
@@ -69,16 +71,40 @@ public class ControladorExploracion implements AccionesExploracion {
                     mansión zombie!
                     """.stripIndent();
             JOptionPane.showMessageDialog(panel, mensaje, "Mansion Zombie - Fin de partida", JOptionPane.INFORMATION_MESSAGE);
+
+            try {
+                gestorJuego.finalizarPartida(ResultadoPartida.VICTORIA);
+            } catch (IOException e) {
+                String error = String.format(
+                        """
+                        Se ha producido un error al
+                        registrar la partida.
+                        %s
+                        """.stripIndent(), e.getLocalizedMessage());
+                JOptionPane.showMessageDialog(panel, error, "Error al registrar partida", JOptionPane.ERROR_MESSAGE);
+            }
+
             dialogo.dispose();
-            // TODO: Registrar partida
         } else if (estado == EstadoJuego.DERROTA) {
             String mensaje = """
                     Has muerto... Ahora eres
                     parte de la mansión.
                     """.stripIndent();
             JOptionPane.showMessageDialog(panel, mensaje, "Mansion Zombie - Fin de partida", JOptionPane.INFORMATION_MESSAGE);
+
+            try {
+                gestorJuego.finalizarPartida(ResultadoPartida.DERROTA);
+            } catch (IOException e) {
+                String error = String.format(
+                        """
+                        Se ha producido un error al
+                        registrar la partida.
+                        %s
+                        """.stripIndent(), e.getLocalizedMessage());
+                JOptionPane.showMessageDialog(panel, error, "Error al registrar partida", JOptionPane.ERROR_MESSAGE);
+            }
+
             dialogo.dispose();
-            // TODO: Registrar partida
         }
     }
 
