@@ -12,13 +12,12 @@ import es.iesluisbraille.desarrollointerfaces.util.Dado;
 import java.util.List;
 
 public class GestorJuego {
-    private final Superviviente superviviente;
+    private Superviviente superviviente;
     private EstadoJuego estado;
     private Habitacion[] habitaciones;
     private int habitacionActualIndex;
 
     public GestorJuego() {
-        this.superviviente = new Superviviente();
         this.habitaciones = new Habitacion[0];
     }
 
@@ -42,12 +41,12 @@ public class GestorJuego {
         };
 
         habitaciones = new Habitacion[numeroHabitaciones];
-
+        habitacionActualIndex = 0;
         for (int i = 0; i < numeroHabitaciones; i++) {
             habitaciones[i] = new Habitacion(i + 1);
         }
 
-        habitacionActualIndex = 0;
+        superviviente = new Superviviente();
 
         actualizarEstado();
     }
