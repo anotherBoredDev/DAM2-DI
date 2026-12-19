@@ -35,7 +35,7 @@ public class ControladorMenu implements AccionesMenu {
 
     @Override
     public void verHistorico() {
-        // TODO: implementar vista del histórico de partidas
-        System.out.println("Mostrar pantalla histórico");
+        ControladorHistorico controladorHistorico = new ControladorHistorico();
+        controladorHistorico.iniciar(vista);
     }
 }
