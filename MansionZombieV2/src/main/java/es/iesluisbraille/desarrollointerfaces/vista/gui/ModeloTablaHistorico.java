@@ -16,6 +16,7 @@ public class ModeloTablaHistorico extends AbstractTableModel {
 
     public void setPartidas(List<RegistroPartida> partidas) {
         this.partidas = partidas;
+        fireTableDataChanged();
     }
 
     @Override
