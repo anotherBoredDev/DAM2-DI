@@ -9,12 +9,16 @@ import java.util.List;
 public class Habitacion {
     private final int numero;
     private final List<Zombie> zombies;
-    private int intentosBusqueda = 3;
+    private int intentosBusqueda;
 
+    public Habitacion(int numero, List<Zombie> zombies, int intentosBusqueda) {
+        this.numero = numero;
+        this.zombies = zombies;
+        this.intentosBusqueda = intentosBusqueda;
+    }
 
     public Habitacion(int numero) {
-        this.numero = numero;
-        this.zombies = new ArrayList<>();
+        this(numero, new ArrayList<>(), 3);
         generarZombie();
     }
 
