@@ -4,6 +4,8 @@ import es.iesluisbraille.desarrollointerfaces.modelo.resultado.RegistroPartida;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoPartida;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.JTableHeader;
 import java.awt.*;
 import java.util.List;
 import java.util.function.Consumer;
@@ -61,6 +63,18 @@ public class PanelHistorico extends JPanel {
     private JScrollPane construirTabla() {
         modeloTablaHistorico = new ModeloTablaHistorico();
         tblHistorial = new JTable(modeloTablaHistorico);
+
+        // Obtener y modificar renderer de la cabecera para centrar el texto de cada celda
+        DefaultTableCellRenderer rendererCabecera = (DefaultTableCellRenderer) tblHistorial.getTableHeader().getDefaultRenderer();
+        rendererCabecera.setHorizontalAlignment(SwingConstants.CENTER);
+
+        // Modificar renderer de la tabla para que todas las columnas estén alineadas al centro
+        DefaultTableCellRenderer rendererAlineado = new DefaultTableCellRenderer();
+        rendererAlineado.setHorizontalAlignment(SwingConstants.LEFT);
+        for (int i = 0; i < tblHistorial.getColumnCount(); i++) {
+            tblHistorial.getColumnModel().getColumn(i).setCellRenderer(rendererAlineado);
+        }
+
         tblHistorial.setFillsViewportHeight(true);
         return new JScrollPane(tblHistorial);
     }
