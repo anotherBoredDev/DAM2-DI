@@ -3,9 +3,9 @@ package es.iesluisbraille.desarrollointerfaces.vista.consola;
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
 import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
-import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ReporteAtaque;
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Zombie;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ReporteAtaque;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoBusqueda;
 
 public class PartidaConsola {
     private final GestorJuego gestorJuego;

@@ -2,11 +2,11 @@ package es.iesluisbraille.desarrollointerfaces.logica;
 
 import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
 import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
-import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Superviviente;
-import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Superviviente;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Zombie;
 import es.iesluisbraille.desarrollointerfaces.modelo.mundo.Habitacion;
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ReporteAtaque;
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ReporteAtaque;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoBusqueda;
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
 import java.util.List;

@@ -1,7 +1,6 @@
 package es.iesluisbraille.desarrollointerfaces.vista.gui;
 
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.RegistroPartida;
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoPartida;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.RegistroPartida;
 
 import javax.swing.table.AbstractTableModel;
 import java.util.ArrayList;

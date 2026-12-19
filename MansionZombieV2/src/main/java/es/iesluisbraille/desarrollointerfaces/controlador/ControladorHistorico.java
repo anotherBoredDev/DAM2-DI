@@ -1,7 +1,7 @@
 package es.iesluisbraille.desarrollointerfaces.controlador;
 
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.RegistroPartida;
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoPartida;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.RegistroPartida;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoPartida;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.PanelHistorico;
 
 import javax.swing.*;

@@ -1,6 +1,6 @@
 package es.iesluisbraille.desarrollointerfaces.modelo.mundo;
 
-import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Zombie;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Zombie;
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package es.iesluisbraille.desarrollointerfaces.modelo.resultados;
+package es.iesluisbraille.desarrollointerfaces.modelo.resultado;
 
 import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
 

@@ -2,8 +2,8 @@ package es.iesluisbraille.desarrollointerfaces.controlador;
 
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
-import es.iesluisbraille.desarrollointerfaces.modelo.entidades.Superviviente;
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoBusqueda;
+import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Superviviente;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoBusqueda;
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesExploracion;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.PanelExploracion;

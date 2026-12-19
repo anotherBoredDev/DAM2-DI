@@ -1,4 +1,4 @@
-package es.iesluisbraille.desarrollointerfaces.modelo.entidades;
+package es.iesluisbraille.desarrollointerfaces.modelo.entidad;
 
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
 

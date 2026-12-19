@@ -1,7 +1,7 @@
 package es.iesluisbraille.desarrollointerfaces.vista.gui;
 
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.RegistroPartida;
-import es.iesluisbraille.desarrollointerfaces.modelo.resultados.ResultadoPartida;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.RegistroPartida;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoPartida;
 
 import javax.swing.*;
 import java.awt.*;

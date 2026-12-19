@@ -1,4 +1,4 @@
-package es.iesluisbraille.desarrollointerfaces.modelo.resultados;
+package es.iesluisbraille.desarrollointerfaces.modelo.resultado;
 
 public enum ResultadoBusqueda {
     RUIDO_SIN_CONSECUENCIAS,
