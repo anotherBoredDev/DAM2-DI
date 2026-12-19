@@ -20,7 +20,7 @@ public class Main {
             partidaConsola.iniciar();
         } else {
             SwingUtilities.invokeLater(() -> {
-                ControladorMenu controladorMenu = new ControladorMenu(gestorJuego);
+                ControladorMenu controladorMenu = new ControladorMenu(gestorJuego, almacenamientoHistorico);
                 controladorMenu.iniciar();
             });
         }

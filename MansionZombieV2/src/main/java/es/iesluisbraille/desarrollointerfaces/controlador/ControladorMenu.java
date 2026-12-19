@@ -2,15 +2,18 @@ package es.iesluisbraille.desarrollointerfaces.controlador;
 
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
+import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoHistorico;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesMenu;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.VentanaPrincipal;
 
 public class ControladorMenu implements AccionesMenu {
     private final GestorJuego gestorJuego;
+    private final AlmacenamientoHistorico almacenamientoHistorico;
     private final VentanaPrincipal vista;
 
-    public ControladorMenu(GestorJuego gestorJuego) {
+    public ControladorMenu(GestorJuego gestorJuego, AlmacenamientoHistorico almacenamientoHistorico) {
         this.gestorJuego = gestorJuego;
+        this.almacenamientoHistorico = almacenamientoHistorico;
         this.vista = new VentanaPrincipal(this);
     }
 
@@ -35,7 +38,7 @@ public class ControladorMenu implements AccionesMenu {
 
     @Override
     public void verHistorico() {
-        ControladorHistorico controladorHistorico = new ControladorHistorico();
+        ControladorHistorico controladorHistorico = new ControladorHistorico(almacenamientoHistorico);
         controladorHistorico.iniciar(vista);
     }
 }

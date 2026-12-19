@@ -2,20 +2,35 @@ package es.iesluisbraille.desarrollointerfaces.controlador;
 
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.RegistroPartida;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoPartida;
+import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoHistorico;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.PanelHistorico;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ControladorHistorico {
+    private final AlmacenamientoHistorico almacenamientoHistorico;
     private final List<RegistroPartida> historicoPartidas;
     private PanelHistorico panel;
     private JDialog dialogo;
 
-    ControladorHistorico() {
-        this.historicoPartidas = new ArrayList<>();
+    ControladorHistorico(AlmacenamientoHistorico almacenamientoHistorico) {
+        this.almacenamientoHistorico = almacenamientoHistorico;
+        this.historicoPartidas = cargarHistorico();
+    }
+
+    private List<RegistroPartida> cargarHistorico() {
+        try {
+            return almacenamientoHistorico.cargarRegistros();
+        } catch (IOException e) {
+            System.err.println(e.getLocalizedMessage());
+            JOptionPane.showMessageDialog(panel, "No se han podido cargar las partidas", "Error cargando partidas", JOptionPane.ERROR_MESSAGE);
+        }
+        
+        return new ArrayList<>();
     }
 
     public void iniciar(Window padre) {
@@ -41,5 +56,6 @@ public class ControladorHistorico {
         List<RegistroPartida> filtrada = historicoPartidas.stream()
                 .filter(p -> resultadoPartida == null || p.resultado() == resultadoPartida)
                 .toList();
+        panel.cargarPartidasEnTabla(filtrada);
     }
 }
