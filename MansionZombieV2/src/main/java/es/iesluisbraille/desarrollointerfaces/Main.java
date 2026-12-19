@@ -2,6 +2,7 @@ package es.iesluisbraille.desarrollointerfaces;
 
 import es.iesluisbraille.desarrollointerfaces.controlador.ControladorMenu;
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
+import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoHistorico;
 import es.iesluisbraille.desarrollointerfaces.vista.consola.LectorConsola;
 import es.iesluisbraille.desarrollointerfaces.vista.consola.PartidaConsola;
 
@@ -9,7 +10,8 @@ import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        GestorJuego gestorJuego = new GestorJuego();
+        AlmacenamientoHistorico almacenamientoHistorico = new AlmacenamientoHistorico();
+        GestorJuego gestorJuego = new GestorJuego(almacenamientoHistorico);
         boolean modoConsola = args.length > 0 && args[0].equals("--consola");
 
         if (modoConsola) {

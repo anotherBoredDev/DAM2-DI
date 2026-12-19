@@ -5,20 +5,42 @@ import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Superviviente;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Zombie;
 import es.iesluisbraille.desarrollointerfaces.modelo.mundo.Habitacion;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.RegistroPartida;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ReporteAtaque;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoBusqueda;
+import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoPartida;
+import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoHistorico;
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
+import java.io.IOException;
 import java.util.List;
 
 public class GestorJuego {
-    private Superviviente superviviente;
+    private final AlmacenamientoHistorico almacenamientoHistorico;
+
     private EstadoJuego estado;
+    private Dificultad dificultad;
+    private Superviviente superviviente;
     private Habitacion[] habitaciones;
     private int habitacionActualIndex;
 
-    public GestorJuego() {
+    public GestorJuego(AlmacenamientoHistorico almacenamientoHistorico) {
+        this.almacenamientoHistorico = almacenamientoHistorico;
         this.habitaciones = new Habitacion[0];
+    }
+
+    public void finalizarPartida(ResultadoPartida resultado) throws IOException {
+        RegistroPartida r = new RegistroPartida(
+                resultado,
+                dificultad,
+                habitacionActualIndex + 1,
+                superviviente.getVida(),
+                superviviente.getTieneBotiquin(),
+                superviviente.getCantidadArmas(),
+                superviviente.getCantidadProtecciones()
+        );
+
+        almacenamientoHistorico.guardarRegistro(r);
     }
 
     public void actualizarEstado() {
@@ -34,6 +56,7 @@ public class GestorJuego {
     }
 
     public void iniciarJuego(Dificultad dificultad) {
+        this.dificultad = dificultad;
         int numeroHabitaciones = switch (dificultad) {
             case FACIL -> 5;
             case NORMAL -> 7;
