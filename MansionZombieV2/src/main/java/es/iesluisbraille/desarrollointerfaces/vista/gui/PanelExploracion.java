@@ -175,7 +175,7 @@ public class PanelExploracion extends JPanel {
     }
 
     public void actualizarDatosHabitacion(int numHabitacion, int maxHabitacion, int zombies) {
-        txtNumHabitacion.setText((numHabitacion + 1) + "/" + maxHabitacion);
+        txtNumHabitacion.setText(numHabitacion + "/" + maxHabitacion);
         txtCantZombies.setText(String.valueOf(zombies));
     }
 }

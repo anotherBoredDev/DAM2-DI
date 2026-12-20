@@ -56,7 +56,7 @@ public class ControladorExploracion implements AccionesExploracion {
                 busquedasRestantes
         );
         panel.actualizarDatosHabitacion(
-                gestorJuego.getHabitacionActualIndex(),
+                gestorJuego.getNumeroHabitacionActual(),
                 gestorJuego.getCantidadHabitaciones(),
                 gestorJuego.getCantidadZombiesEnHabitacionActual()
         );

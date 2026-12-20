@@ -33,7 +33,7 @@ public class GestorJuego {
         RegistroPartida r = new RegistroPartida(
                 resultado,
                 dificultad,
-                habitacionActualIndex + 1,
+                getNumeroHabitacionActual(),
                 superviviente.getVida(),
                 superviviente.getTieneBotiquin(),
                 superviviente.getCantidadArmas(),
@@ -153,8 +153,8 @@ public class GestorJuego {
         return habitaciones[Math.min(habitacionActualIndex, habitaciones.length - 1)];
     }
 
-    public int getHabitacionActualIndex() {
-        return habitacionActualIndex;
+    public int getNumeroHabitacionActual() {
+        return getHabitacionActual().getNumero();
     }
 
     public int getIntentosBusquedaEnHabitacionActual() {

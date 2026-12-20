@@ -71,7 +71,7 @@ public class PartidaConsola {
 
         imprimirSeparador();
         System.out.println("PV: " + vidaSuperviviente + " | PROTECCIÓN: " + proteccionesSuperviviente + " | ARMAS: " + armasSuperviviente);
-        System.out.println("HABITACIÓN " + (gestorJuego.getHabitacionActualIndex() + 1) + " | ZOMBIES: " + cantidadZombies);
+        System.out.println("HABITACIÓN " + gestorJuego.getNumeroHabitacionActual() + " | ZOMBIES: " + cantidadZombies);
         System.out.println("¿QUÉ ACCIÓN QUIERES REALIZAR?");
 
         if (gestorJuego.getEstado() == EstadoJuego.COMBATE) {
