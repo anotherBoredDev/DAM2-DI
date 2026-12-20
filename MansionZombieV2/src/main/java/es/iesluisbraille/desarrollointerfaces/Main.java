@@ -21,6 +21,12 @@ public class Main {
             PartidaConsola partidaConsola = new PartidaConsola(gestorJuego, lectorConsola);
             partidaConsola.iniciar();
         } else {
+            try {
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
             SwingUtilities.invokeLater(() -> {
                 ControladorMenu controladorMenu = new ControladorMenu(gestorJuego, almacenamientoHistorico);
                 controladorMenu.iniciar();
