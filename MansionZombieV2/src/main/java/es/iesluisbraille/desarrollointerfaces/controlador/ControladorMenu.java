@@ -6,6 +6,9 @@ import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoHistori
 import es.iesluisbraille.desarrollointerfaces.vista.gui.AccionesMenu;
 import es.iesluisbraille.desarrollointerfaces.vista.gui.VentanaPrincipal;
 
+import javax.swing.*;
+import java.io.IOException;
+
 public class ControladorMenu implements AccionesMenu {
     private final GestorJuego gestorJuego;
     private final AlmacenamientoHistorico almacenamientoHistorico;
@@ -32,8 +35,25 @@ public class ControladorMenu implements AccionesMenu {
 
     @Override
     public void cargarPartida() {
-        // TODO: implementar carga de partida
-        System.out.println("Cargar partida");
+        try {
+            gestorJuego.cargarJuego();
+            ControladorExploracion controladorExploracion = new ControladorExploracion(gestorJuego);
+            controladorExploracion.iniciar(vista);
+        } catch (ClassNotFoundException e) {
+            String mensaje = """
+                    El archivo de guardado está corrupto o
+                    no se ha podido leer correctamente.
+                    """.stripIndent();
+            JOptionPane.showMessageDialog(vista, mensaje, "Mansión Zombie - Error", JOptionPane.ERROR_MESSAGE);
+            System.err.println(e.getMessage());
+        } catch (IOException e) {
+            String mensaje = """
+                    No se ha podido acceder
+                    al archivo de guardado
+                    """.stripIndent();
+            JOptionPane.showMessageDialog(vista, mensaje, "Mansión Zombie - Error", JOptionPane.ERROR_MESSAGE);
+            System.err.println(e.getMessage());
+        }
     }
 
     @Override
