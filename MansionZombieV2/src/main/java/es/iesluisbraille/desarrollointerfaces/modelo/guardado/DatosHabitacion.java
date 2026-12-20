@@ -19,7 +19,7 @@ public record DatosHabitacion(int numero, List<DatosZombie> zombies, int intento
     }
 
     public static Habitacion aEntidad(DatosHabitacion datosHabitacion) {
-        List<Zombie> zombies = datosHabitacion.zombies.stream().map(DatosZombie::aEntidad).toList();
+        List<Zombie> zombies = datosHabitacion.zombies.stream().map(DatosZombie::aEntidad).collect(Collectors.toCollection(ArrayList::new));
         return new Habitacion(datosHabitacion.numero, zombies, datosHabitacion.intentosBusqueda);
     }
 }
