@@ -185,6 +185,20 @@ public class ControladorExploracion implements AccionesExploracion {
 
     @Override
     public void guardar() {
-        // TODO: Implementar guardado de partida
+        try {
+            gestorJuego.guardarJuego();
+            String mensaje = """
+                    Se ha guardado la
+                    partida correctamente
+                    """.stripIndent();
+            JOptionPane.showMessageDialog(dialogo, mensaje, "Mansión Zombie", JOptionPane.INFORMATION_MESSAGE);
+        } catch (IOException e) {
+            String mensaje = """
+                    No se ha podido
+                    guardar la partida
+                    """.stripIndent();
+            JOptionPane.showMessageDialog(dialogo, mensaje, "Mansión Zombie - Error", JOptionPane.ERROR_MESSAGE);
+            System.err.println(e.getMessage());
+        }
     }
 }
