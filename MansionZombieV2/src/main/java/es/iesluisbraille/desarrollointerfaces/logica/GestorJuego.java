@@ -1,5 +1,6 @@
 package es.iesluisbraille.desarrollointerfaces.logica;
 
+import es.iesluisbraille.desarrollointerfaces.excepciones.PartidaNoEncontradaException;
 import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
 import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Superviviente;
@@ -49,7 +50,7 @@ public class GestorJuego {
         actualizarEstado();
     }
 
-    public void cargarJuego() throws IOException, ClassNotFoundException {
+    public void cargarJuego() throws PartidaNoEncontradaException, IOException, ClassNotFoundException {
         DatosPartida datosPartida = almacenamientoPartida.cargar();
 
         dificultad = datosPartida.dificultad();

@@ -1,5 +1,6 @@
 package es.iesluisbraille.desarrollointerfaces.controlador;
 
+import es.iesluisbraille.desarrollointerfaces.excepciones.PartidaNoEncontradaException;
 import es.iesluisbraille.desarrollointerfaces.logica.GestorJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
 import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoHistorico;
@@ -39,6 +40,8 @@ public class ControladorMenu implements AccionesMenu {
             gestorJuego.cargarJuego();
             ControladorExploracion controladorExploracion = new ControladorExploracion(gestorJuego);
             controladorExploracion.iniciar(vista);
+        } catch (PartidaNoEncontradaException e) {
+            JOptionPane.showMessageDialog(vista, e.getMessage(), "Mansión Zombie", JOptionPane.INFORMATION_MESSAGE);
         } catch (ClassNotFoundException e) {
             String mensaje = """
                     El archivo de guardado está corrupto o

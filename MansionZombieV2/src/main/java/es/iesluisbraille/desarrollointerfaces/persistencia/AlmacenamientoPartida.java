@@ -1,5 +1,6 @@
 package es.iesluisbraille.desarrollointerfaces.persistencia;
 
+import es.iesluisbraille.desarrollointerfaces.excepciones.PartidaNoEncontradaException;
 import es.iesluisbraille.desarrollointerfaces.modelo.guardado.DatosPartida;
 
 import java.io.IOException;
@@ -21,9 +22,9 @@ public class AlmacenamientoPartida {
         }
     }
 
-    public DatosPartida cargar() throws IOException, ClassNotFoundException {
+    public DatosPartida cargar() throws PartidaNoEncontradaException, IOException, ClassNotFoundException {
         if (Files.notExists(RUTA_GUARDADO)) {
-            return null;
+            throw new PartidaNoEncontradaException("No existe ningún archivo de guardado");
         }
 
         try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(RUTA_GUARDADO))){
