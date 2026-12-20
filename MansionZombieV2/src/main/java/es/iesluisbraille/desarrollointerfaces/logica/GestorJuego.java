@@ -4,18 +4,23 @@ import es.iesluisbraille.desarrollointerfaces.modelo.Dificultad;
 import es.iesluisbraille.desarrollointerfaces.modelo.EstadoJuego;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Superviviente;
 import es.iesluisbraille.desarrollointerfaces.modelo.entidad.Zombie;
+import es.iesluisbraille.desarrollointerfaces.modelo.guardado.DatosHabitacion;
+import es.iesluisbraille.desarrollointerfaces.modelo.guardado.DatosPartida;
+import es.iesluisbraille.desarrollointerfaces.modelo.guardado.DatosSuperviviente;
 import es.iesluisbraille.desarrollointerfaces.modelo.mundo.Habitacion;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.RegistroPartida;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ReporteAtaque;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoBusqueda;
 import es.iesluisbraille.desarrollointerfaces.modelo.resultado.ResultadoPartida;
 import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoHistorico;
+import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoPartida;
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
 import java.io.IOException;
 import java.util.List;
 
 public class GestorJuego {
+    private final AlmacenamientoPartida almacenamientoPartida;
     private final AlmacenamientoHistorico almacenamientoHistorico;
 
     private EstadoJuego estado;
@@ -24,9 +29,38 @@ public class GestorJuego {
     private Habitacion[] habitaciones;
     private int habitacionActualIndex;
 
-    public GestorJuego(AlmacenamientoHistorico almacenamientoHistorico) {
+    public GestorJuego(AlmacenamientoPartida almacenamientoPartida, AlmacenamientoHistorico almacenamientoHistorico) {
+        this.almacenamientoPartida = almacenamientoPartida;
         this.almacenamientoHistorico = almacenamientoHistorico;
         this.habitaciones = new Habitacion[0];
+    }
+
+    public void iniciarJuego(Dificultad dificultad) {
+        this.dificultad = dificultad;
+        superviviente = new Superviviente();
+
+        crearHabitacionesPorDificultad();
+        for (int i = 0; i < habitaciones.length; i++) {
+            habitaciones[i] = new Habitacion(i + 1);
+        }
+        habitacionActualIndex = 0;
+
+        actualizarEstado();
+    }
+
+    public void cargarJuego() throws IOException, ClassNotFoundException {
+        DatosPartida datosPartida = almacenamientoPartida.cargar();
+
+        dificultad = datosPartida.dificultad();
+        superviviente = DatosSuperviviente.aEntidad(datosPartida.superviviente());
+
+        crearHabitacionesPorDificultad();
+        for (int i = 0; i<habitaciones.length; i++) {
+            habitaciones[i] = DatosHabitacion.aEntidad(datosPartida.habitaciones().get(i));
+        }
+        habitacionActualIndex = datosPartida.habitacionActual();
+
+        actualizarEstado();
     }
 
     public void finalizarPartida(ResultadoPartida resultado) throws IOException {
@@ -43,7 +77,16 @@ public class GestorJuego {
         almacenamientoHistorico.guardarRegistro(r);
     }
 
-    public void actualizarEstado() {
+    private void crearHabitacionesPorDificultad() {
+        int numeroHabitaciones = switch (dificultad) {
+            case FACIL -> 5;
+            case NORMAL -> 7;
+            case DIFICIL -> 10;
+        };
+        habitaciones = new Habitacion[numeroHabitaciones];
+    }
+
+    private void actualizarEstado() {
         if (superviviente.getVida() <= 0) {
             estado = EstadoJuego.DERROTA;
         } else if (habitacionActualIndex >= habitaciones.length) {
@@ -53,25 +96,6 @@ public class GestorJuego {
         } else {
             estado = EstadoJuego.EXPLORACION;
         }
-    }
-
-    public void iniciarJuego(Dificultad dificultad) {
-        this.dificultad = dificultad;
-        int numeroHabitaciones = switch (dificultad) {
-            case FACIL -> 5;
-            case NORMAL -> 7;
-            case DIFICIL -> 10;
-        };
-
-        habitaciones = new Habitacion[numeroHabitaciones];
-        habitacionActualIndex = 0;
-        for (int i = 0; i < numeroHabitaciones; i++) {
-            habitaciones[i] = new Habitacion(i + 1);
-        }
-
-        superviviente = new Superviviente();
-
-        actualizarEstado();
     }
 
     public ReporteAtaque ejecutarTurnoAtaque() {
