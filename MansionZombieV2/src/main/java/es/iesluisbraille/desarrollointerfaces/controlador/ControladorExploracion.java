@@ -75,8 +75,7 @@ public class ControladorExploracion implements AccionesExploracion {
             try {
                 gestorJuego.finalizarPartida(ResultadoPartida.VICTORIA);
             } catch (IOException e) {
-                String error = String.format(
-                        """
+                String error = String.format("""
                         Se ha producido un error al
                         registrar la partida.
                         %s
@@ -95,8 +94,7 @@ public class ControladorExploracion implements AccionesExploracion {
             try {
                 gestorJuego.finalizarPartida(ResultadoPartida.DERROTA);
             } catch (IOException e) {
-                String error = String.format(
-                        """
+                String error = String.format("""
                         Se ha producido un error al
                         registrar la partida.
                         %s

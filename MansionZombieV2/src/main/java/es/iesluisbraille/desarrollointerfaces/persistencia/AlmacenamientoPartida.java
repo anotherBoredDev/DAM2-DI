@@ -17,7 +17,7 @@ public class AlmacenamientoPartida {
             Files.createDirectories(RUTA_GUARDADO.getParent());
         }
 
-        try (ObjectOutputStream oos = new ObjectOutputStream(Files.newOutputStream(RUTA_GUARDADO))){
+        try (ObjectOutputStream oos = new ObjectOutputStream(Files.newOutputStream(RUTA_GUARDADO))) {
             oos.writeObject(datos);
         }
     }
@@ -27,7 +27,7 @@ public class AlmacenamientoPartida {
             throw new PartidaNoEncontradaException("No existe ningún archivo de guardado");
         }
 
-        try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(RUTA_GUARDADO))){
+        try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(RUTA_GUARDADO))) {
             return (DatosPartida) ois.readObject();
         }
     }

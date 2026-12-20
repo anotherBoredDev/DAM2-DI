@@ -29,7 +29,7 @@ public class ControladorHistorico {
             System.err.println(e.getLocalizedMessage());
             JOptionPane.showMessageDialog(panel, "No se han podido cargar las partidas", "Error cargando partidas", JOptionPane.ERROR_MESSAGE);
         }
-        
+
         return new ArrayList<>();
     }
 
