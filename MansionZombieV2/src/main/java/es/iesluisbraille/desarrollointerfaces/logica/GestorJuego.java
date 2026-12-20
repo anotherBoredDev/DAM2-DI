@@ -17,6 +17,7 @@ import es.iesluisbraille.desarrollointerfaces.persistencia.AlmacenamientoPartida
 import es.iesluisbraille.desarrollointerfaces.util.Dado;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 
 public class GestorJuego {
@@ -55,12 +56,24 @@ public class GestorJuego {
         superviviente = DatosSuperviviente.aEntidad(datosPartida.superviviente());
 
         crearHabitacionesPorDificultad();
-        for (int i = 0; i<habitaciones.length; i++) {
+        for (int i = 0; i < habitaciones.length; i++) {
             habitaciones[i] = DatosHabitacion.aEntidad(datosPartida.habitaciones().get(i));
         }
         habitacionActualIndex = datosPartida.habitacionActual();
 
         actualizarEstado();
+    }
+
+    public void guardarJuego() throws IOException {
+        DatosPartida datos = new DatosPartida(
+                dificultad,
+                DatosSuperviviente.desde(superviviente),
+                Arrays.stream(habitaciones)
+                        .map(DatosHabitacion::desde)
+                        .toList(),
+                habitacionActualIndex
+        );
+        almacenamientoPartida.guardar(datos);
     }
 
     public void finalizarPartida(ResultadoPartida resultado) throws IOException {
