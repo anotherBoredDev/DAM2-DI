@@ -21,8 +21,8 @@ public class AlmacenamientoHistorico {
 
         String linea = registro.resultado().name() + ";"
                 + registro.dificultad().name() + ";"
-                + registro.vidaRestante() + ";"
                 + registro.habitacion() + ";"
+                + registro.vidaRestante() + ";"
                 + registro.tieneBotiquin() + ";"
                 + registro.armas() + ";"
                 + registro.protecciones()
